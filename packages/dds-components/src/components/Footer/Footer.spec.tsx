@@ -1,9 +1,15 @@
 import { render, screen } from '@testing-library/react';
+import { type ComponentProps } from 'react';
 import { describe, expect, it } from 'vitest';
 
 import { FooterListHeader, FooterLogo, FooterSocialsList } from '../..';
+import { portalRender } from '../../test.utils';
 import { Footer } from './Footer';
 import { FooterList } from './FooterList';
+
+const CustomImg = (props: ComponentProps<'img'>) => (
+  <img {...props} data-testid="custom-img" />
+);
 
 describe('<Footer>', () => {
   it('renders footer', () => {
@@ -11,7 +17,7 @@ describe('<Footer>', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
   it('renders logo', () => {
-    render(
+    portalRender(
       <Footer>
         <FooterLogo />
       </Footer>,
@@ -19,6 +25,13 @@ describe('<Footer>', () => {
     expect(
       screen.getByRole('img', { name: /norges domstoler/i }),
     ).toBeInTheDocument();
+  });
+  it('renders polymorphic logo', () => {
+    portalRender(<FooterLogo as={CustomImg} height={100} />);
+
+    const img = screen.getByTestId('custom-img');
+    expect(img).toBeInTheDocument();
+    expect(img).toHaveAttribute('height', '100');
   });
   it('renders custom logo', () => {
     render(

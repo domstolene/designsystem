@@ -86,9 +86,7 @@ export function useTheme() {
   const themeName = useContext(ThemeContext)?.theme;
 
   if (!themeName) {
-    throw new Error(
-      'useTheme must be used inside a ThemeProvider or DdsProvider',
-    );
+    throw new Error('useTheme must be used within a DdsProvider');
   }
 
   const theme = ddsTokens[themeName];
