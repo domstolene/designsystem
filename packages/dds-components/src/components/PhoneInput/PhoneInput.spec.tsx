@@ -132,4 +132,50 @@ describe('<PhoneInput>', () => {
       ),
     ).toBe(0);
   });
+
+  it('is disabled', () => {
+    render(<PhoneInput disabled />);
+
+    expect(screen.getByRole('combobox')).toBeDisabled();
+    expect(screen.getByRole('textbox')).toBeDisabled();
+  });
+
+  it('is readonly', () => {
+    render(
+      <PhoneInput
+        readOnly
+        value={{ countryCode: 'NO', phoneNumber: '12345678' }}
+      />,
+    );
+
+    expect(screen.getByRole('textbox')).toHaveAttribute('readonly');
+    expect(screen.getByRole('combobox')).toHaveAttribute('readonly');
+  });
+
+  it('falls back to empty string when controlled value fields are undefined', () => {
+    const onChange = vi.fn();
+    render(
+      <PhoneInput
+        value={{
+          countryCode: undefined as unknown as string,
+          phoneNumber: undefined as unknown as string,
+        }}
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'NO' } });
+    expect(onChange).toHaveBeenCalledWith({
+      countryCode: 'NO',
+      phoneNumber: '',
+    });
+
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: '12345678' },
+    });
+    expect(onChange).toHaveBeenLastCalledWith({
+      countryCode: '',
+      phoneNumber: '12345678',
+    });
+  });
 });

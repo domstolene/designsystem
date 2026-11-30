@@ -34,6 +34,9 @@ const news = [
 ];
 
 describe('<NewsPopover>', () => {
+  it('throws if there are no news', () => {
+    expect(() => render(<NewsPopover header="a" news={[]} />)).toThrow();
+  });
   it('renders headings', () => {
     const mainHeading = 'Main heading';
     render(<NewsPopover header={mainHeading} news={singleItem} />);
