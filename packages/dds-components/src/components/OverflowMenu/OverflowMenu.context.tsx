@@ -6,6 +6,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
 } from 'react';
 
@@ -46,6 +47,7 @@ const OverflowMenuContext = createContext<OverflowMenuContextProps>({
 
 export function OverflowMenuContextProvider({
   children,
+  isOpen,
   ...rest
 }: OverflowMenuContextProviderProps) {
   const [items, setItems] = useState<Array<RefObject<FocusableElement | null>>>(
@@ -53,22 +55,30 @@ export function OverflowMenuContextProvider({
   );
   const [focusIndex] = useRoveFocus(
     items.length,
-    rest.isOpen,
+    isOpen,
     undefined,
     undefined,
     true,
   );
 
+  const prevIsOpenRef = useRef(isOpen);
+  const prevFocusIndexRef = useRef(focusIndex);
+
   useEffect(() => {
-    if (rest.isOpen) {
+    const justOpened = isOpen && !prevIsOpenRef.current;
+    const focusIndexChanged = focusIndex !== prevFocusIndexRef.current;
+    if (justOpened || focusIndexChanged) {
       items[focusIndex]?.current?.focus();
     }
-  }, [focusIndex, rest.isOpen, items]);
+    prevIsOpenRef.current = isOpen;
+    prevFocusIndexRef.current = focusIndex;
+  }, [focusIndex, isOpen, items]);
 
   return (
     <OverflowMenuContext
       value={{
         ...rest,
+        isOpen,
         registerItem: ref => setItems(prev => [...prev, ref]),
         unregisterItem: ref =>
           setItems(prev => prev.filter(item => item !== ref)),
