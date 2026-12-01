@@ -149,7 +149,10 @@ describe('<PhoneInput>', () => {
     );
 
     expect(screen.getByRole('textbox')).toHaveAttribute('readonly');
-    expect(screen.getByRole('combobox')).toHaveAttribute('readonly');
+    expect(screen.getByRole('combobox')).toHaveAttribute(
+      'aria-readonly',
+      'true',
+    );
   });
 
   it('falls back to empty string when controlled value fields are undefined', () => {

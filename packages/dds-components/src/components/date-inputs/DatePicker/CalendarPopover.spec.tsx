@@ -237,19 +237,21 @@ describe('<CalendarPopover>', () => {
       HTMLElement.prototype.checkVisibility = vi.fn(() => false);
 
       try {
-        const { unmount } = portalRender(
+        const popover = (isOpen: boolean) => (
           <CalendarPopover
-            isOpen
+            isOpen={isOpen}
             onClose={vi.fn()}
             showWeekNumbers
             closeOtherCalendars={vi.fn()}
           >
-            <CalendarPopoverAnchor>{mockAnchorChild}</CalendarPopoverAnchor>
             <CalendarPopoverContent smallScreenBreakpoint="sm">
               Popover content
             </CalendarPopoverContent>
-          </CalendarPopover>,
+          </CalendarPopover>
         );
+        const { rerender, unmount } = portalRender(popover(false));
+        rerender(<ThemeProvider>{popover(true)}</ThemeProvider>);
+        expect(HTMLElement.prototype.checkVisibility).toHaveBeenCalled();
 
         expect(mountSpy).not.toHaveBeenCalled();
 
