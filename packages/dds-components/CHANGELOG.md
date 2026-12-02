@@ -1,5 +1,11 @@
 # @norges-domstoler/dds-components
 
+## 25.2.2
+
+### Patch Changes
+
+- eff7e01: Fikser hover for `<Button>` når `as` er anchor tag eller andre elementer
+
 ## 25.2.1
 
 (2026-11-26)
