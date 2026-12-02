@@ -2,6 +2,8 @@
 
 ## 25.2.2
 
+(2026-12-02)
+
 ### Patch Changes
 
 - eff7e01: Fikser hover for `<Button>` når `as` er anchor tag eller andre elementer
