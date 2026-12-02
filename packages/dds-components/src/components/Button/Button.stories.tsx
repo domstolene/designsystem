@@ -179,3 +179,7 @@ export const WithBadge = meta.story({
     ></Button>
   ),
 });
+
+export const AsAnchor = meta.story({
+  args: { children: 'Tekst', as: 'a', href: '#' },
+});
