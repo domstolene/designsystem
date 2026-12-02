@@ -16,7 +16,7 @@
   }
 }
 
-.button:enabled {
+.button:not(:disabled) {
   cursor: pointer;
 }
 
@@ -169,7 +169,8 @@
   background-color: var(--dds-color-surface-action-resting);
   border-color: var(--dds-color-surface-action-resting);
   color: var(--dds-color-text-on-action);
-  &:hover:enabled {
+
+  &:hover:not(:disabled) {
     background-color: var(--dds-color-surface-action-hover);
     border-color: var(--dds-color-surface-action-hover);
     color: var(--dds-color-text-on-action);
@@ -181,7 +182,7 @@
   border-color: var(--dds-color-border-default);
   color: var(--dds-color-text-default);
 
-  &:hover:enabled {
+  &:hover:not(:disabled) {
     background-color: var(--dds-color-surface-hover-default);
     border-color: var(--dds-color-border-action-hover);
     color: var(--dds-color-text-default);
@@ -193,7 +194,7 @@
   border-color: transparent;
   color: var(--dds-color-text-default);
 
-  &:hover:enabled {
+  &:hover:not(:disabled) {
     background-color: var(--dds-color-surface-hover-default);
     border-color: transparent;
     color: var(--dds-color-text-default);
@@ -204,7 +205,8 @@
   background-color: var(--dds-color-surface-action-danger-resting);
   border-color: var(--dds-color-surface-action-danger-resting);
   color: var(--dds-color-text-on-action);
-  &:hover:enabled {
+
+  &:hover:not(:disabled) {
     background-color: var(--dds-color-surface-action-danger-hover);
     border-color: var(--dds-color-surface-action-danger-hover);
     color: var(--dds-color-text-on-action);
@@ -216,7 +218,7 @@
   border-color: var(--dds-color-border-danger);
   color: var(--dds-color-text-danger);
 
-  &:hover:enabled {
+  &:hover:not(:disabled) {
     background-color: var(--dds-color-surface-danger-hover);
     border-color: var(--dds-color-border-danger-hover);
     color: var(--dds-color-text-danger);
