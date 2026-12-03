@@ -8,8 +8,15 @@ import { CollapsibleTableContext } from './CollapsibleTable.context';
 import styles from './Table.module.css';
 
 export type TableSize = Extract<Size, 'small' | 'medium' | 'large'>;
+export type TableAppearance = 'default' | 'subtle';
 
 export type TableProps = {
+  /**
+   * Utseende på tabellheaderen. Subtle gir headeren standard overflatefarge og
+   * en skillelinje under.
+   * @default "default"
+   */
+  appearance?: TableAppearance;
   /**
    * Størrelse på tabellen. Påvirker tetthet i cellene og font.
    * @default "medium"
@@ -33,6 +40,7 @@ export type TableProps = {
 } & ComponentPropsWithRef<'table'>;
 
 export const Table = ({
+  appearance = 'default',
   size = 'medium',
   stickyHeader,
   withBorder = false,
@@ -61,6 +69,7 @@ export const Table = ({
       className={cn(
         className,
         styles.table,
+        styles[`table--appearance--${appearance}`],
         withBorder && styles['table--with-border'],
         withDividers && styles['table--with-dividers'],
         withStripes && styles['table--striped'],
