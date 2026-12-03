@@ -8,15 +8,32 @@ import { CollapsibleTableContext } from './CollapsibleTable.context';
 import styles from './Table.module.css';
 
 export type TableSize = Extract<Size, 'small' | 'medium' | 'large'>;
+export type TableAppearance = 'default' | 'subtle';
 
 export type TableProps = {
+  /**
+   * Utseende på tabellheaderen. Subtle gir headeren standard overflatefarge og
+   * en skillelinje under.
+   * @default "default"
+   */
+  appearance?: TableAppearance;
   /**
    * Størrelse på tabellen. Påvirker tetthet i cellene og font.
    * @default "medium"
    */
   size?: TableSize;
+  /**
+   * Tetthet i cellene. Påvirker hvor mye luft det er i tabellcellene.
+   * @default "medium"
+   */
+  density?: TableSize;
   /**Spesifiserer om cellene i `<Head>` skal bli sticky ved scrolling. */
   stickyHeader?: boolean;
+  /**
+   * Legger en ramme rundt hele tabellen.
+   * @default false
+   */
+  withBorder?: boolean;
   /**Legger skillelinjer mellom radene. */
   withDividers?: boolean;
   /**Rader veksler bakgrunnsfarge.
@@ -28,8 +45,11 @@ export type TableProps = {
 } & ComponentPropsWithRef<'table'>;
 
 export const Table = ({
+  appearance = 'default',
+  density = 'medium',
   size = 'medium',
   stickyHeader,
+  withBorder = false,
   withDividers,
   withStripes = true,
   className,
@@ -55,7 +75,10 @@ export const Table = ({
       className={cn(
         className,
         styles.table,
-        styles[`table--${size}`],
+        styles[`table--appearance--${appearance}`],
+        styles[`table--font--${size}`],
+        styles[`table--density--${density}`],
+        withBorder && styles['table--with-border'],
         withDividers && styles['table--with-dividers'],
         withStripes && styles['table--striped'],
         withStripes && collapseBelow && styles['table--collapsible--striped'],
