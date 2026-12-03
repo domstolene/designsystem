@@ -8,6 +8,7 @@
 
 .table {
   width: 100%;
+  box-sizing: border-box;
   border-spacing: 0;
   border-collapse: collapse;
 }
@@ -17,9 +18,9 @@
   th {
     padding: var(--dds-spacing-x0-25) var(--dds-spacing-x0-5);
   }
-
-  th {
-    font: var(--dds-font-heading-xsmall);
+.table--with-border {
+  border: 1px solid var(--dds-color-border-subtle);
+}
     letter-spacing: var(--dds-font-heading-xsmall-letter-spacing);
     background-color: var(--dds-color-surface-default);
   }

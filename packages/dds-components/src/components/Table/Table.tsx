@@ -17,6 +17,11 @@ export type TableProps = {
   size?: TableSize;
   /**Spesifiserer om cellene i `<Head>` skal bli sticky ved scrolling. */
   stickyHeader?: boolean;
+  /**
+   * Legger en ramme rundt hele tabellen.
+   * @default false
+   */
+  withBorder?: boolean;
   /**Legger skillelinjer mellom radene. */
   withDividers?: boolean;
   /**Rader veksler bakgrunnsfarge.
@@ -30,6 +35,7 @@ export type TableProps = {
 export const Table = ({
   size = 'medium',
   stickyHeader,
+  withBorder = false,
   withDividers,
   withStripes = true,
   className,
@@ -55,7 +61,7 @@ export const Table = ({
       className={cn(
         className,
         styles.table,
-        styles[`table--${size}`],
+        withBorder && styles['table--with-border'],
         withDividers && styles['table--with-dividers'],
         withStripes && styles['table--striped'],
         withStripes && collapseBelow && styles['table--collapsible--striped'],

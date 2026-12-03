@@ -41,6 +41,11 @@ describe('<Table>', () => {
     const table = screen.getByRole('table');
     expect(table).toBeInTheDocument();
   });
+  it('applies a border class when withBorder is enabled', () => {
+    render(<Table withBorder />);
+
+    expect(screen.getByRole('table').className).toContain('table--with-border');
+  });
   it('renders body as rowgroup', () => {
     render(
       <Table>
