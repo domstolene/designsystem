@@ -93,9 +93,9 @@
   --dds-color-data-gray-700: #444444;
   --dds-color-data-gray-800: #2e2e2e;
   --dds-color-data-gray-900: #171717;
-  --dds-border-radius-button: 2px; /* For use in button component and togglebutton */
-  --dds-border-radius-surface: 4px; /* Most surfaces, for example cards, papers, messages, backgrounds in GUI */
-  --dds-border-radius-input: 2px; /* All input fields, and check boxes */
+  --dds-border-radius-button: 4px; /* For use in button component and togglebutton */
+  --dds-border-radius-surface: 8px; /* Most surfaces, for example cards, papers, messages, backgrounds in GUI */
+  --dds-border-radius-input: 4px; /* All input fields, and check boxes */
   --dds-border-radius-tag: 4px; /* Tags */
   --dds-border-radius-rounded: 9999px; /* Rounded and circular components such as radiobutton, toggle, togglebutton and progress tracker */
   --dds-color-bg-default: #ffffff; /* UI shell base color */
