@@ -34,23 +34,41 @@
 .table--with-border {
   border: 1px solid var(--dds-color-border-subtle);
 }
+
+.table--font--small {
+  th {
+    font: var(--dds-font-heading-small);
     letter-spacing: var(--dds-font-heading-xsmall-letter-spacing);
-    background-color: var(--dds-color-surface-default);
   }
 }
 
-.table--medium {
-  td,
-  th {
-    padding: var(--dds-spacing-x0-75);
-  }
-
+.table--font--medium {
   th {
     font: var(--dds-font-heading-small);
   }
 }
 
-.table--large {
+.table--font--large {
+  th {
+    font: var(--dds-font-heading-small);
+  }
+}
+
+.table--density--small {
+  td,
+  th {
+    padding: var(--dds-spacing-x0-25) var(--dds-spacing-x0-5);
+  }
+}
+
+.table--density--medium {
+  td,
+  th {
+    padding: var(--dds-spacing-x0-75);
+  }
+}
+
+.table--density--large {
   td,
   th {
     padding: var(--dds-spacing-x1-5) var(--dds-spacing-x0-75);
@@ -174,11 +192,6 @@
       background-color: var(--dds-color-surface-hover-default);
     }
   }
-}
-
-.cell--head {
-  background-color: var(--dds-color-brand-primary-subtle);
-  color: var(--dds-color-text-on-primary-subtle);
 }
 
 .cell--left {

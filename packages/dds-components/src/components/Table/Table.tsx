@@ -22,6 +22,11 @@ export type TableProps = {
    * @default "medium"
    */
   size?: TableSize;
+  /**
+   * Tetthet i cellene. Påvirker hvor mye luft det er i tabellcellene.
+   * @default "medium"
+   */
+  density?: TableSize;
   /**Spesifiserer om cellene i `<Head>` skal bli sticky ved scrolling. */
   stickyHeader?: boolean;
   /**
@@ -41,6 +46,7 @@ export type TableProps = {
 
 export const Table = ({
   appearance = 'default',
+  density = 'medium',
   size = 'medium',
   stickyHeader,
   withBorder = false,
@@ -70,6 +76,8 @@ export const Table = ({
         className,
         styles.table,
         styles[`table--appearance--${appearance}`],
+        styles[`table--font--${size}`],
+        styles[`table--density--${density}`],
         withBorder && styles['table--with-border'],
         withDividers && styles['table--with-dividers'],
         withStripes && styles['table--striped'],
