@@ -1,17 +1,17 @@
 {
   "dds-border-radius": {
     "button": {
-      "value": "{dds-border-radius.1}",
+      "value": "{dds-border-radius.2}",
       "type": "borderRadius",
       "description": "For use in button component and togglebutton"
     },
     "surface": {
-      "value": "{dds-border-radius.2}",
+      "value": "{dds-border-radius.3}",
       "type": "borderRadius",
       "description": "Most surfaces, for example cards, papers, messages, backgrounds in GUI"
     },
     "input": {
-      "value": "{dds-border-radius.1}",
+      "value": "{dds-border-radius.2}",
       "type": "borderRadius",
       "description": "All input fields, and check boxes"
     },
