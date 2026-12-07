@@ -59,16 +59,6 @@ export const Table = ({
   collapseBelow,
   ...rest
 }: TableProps) => {
-  const tgSize = (): TableSize => {
-    switch (size) {
-      case 'small':
-        return 'small';
-      case 'medium':
-      case 'large':
-        return 'medium';
-    }
-  };
-
   const labelsStore = useRef<Map<string, ReactNode>>(new Map());
 
   const table = (
@@ -86,7 +76,7 @@ export const Table = ({
         withStripes && collapseBelow && styles['table--collapsible--striped'],
         stickyHeader && styles['table--sticky-header'],
         scrollbar,
-        tgStyles[`body-long-${tgSize()}`],
+        tgStyles[`body-long-${size}`],
       )}
     >
       {children}

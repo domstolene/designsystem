@@ -204,7 +204,11 @@ export const Row = ({
       {!childrenCollapsed && (
         <PlainRow {...sharedRowProps(cn(hideAboveCn, styles['dl-row']))}>
           <td colSpan={definingCells.length + 1}>
-            <DescriptionList>{descriptionListItems}</DescriptionList>
+            <DescriptionList
+              className={styles['table--compact-collapsed-description-list']}
+            >
+              {descriptionListItems}
+            </DescriptionList>
           </td>
         </PlainRow>
       )}

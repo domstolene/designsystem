@@ -70,9 +70,14 @@ describe('<Table>', () => {
     render(<Table size="small" density="loose" />);
     const { className } = screen.getByRole('table');
     expect(className).toContain('table--density--loose');
-    expect(className).not.toContain('table--density--loose');
+    expect(className).not.toContain('table--density--default');
     expect(className).toContain('table--font--small');
     expect(className).not.toContain('table--font--large');
+  });
+  it('uses large body typography for size="large"', () => {
+    render(<Table size="large" />);
+
+    expect(screen.getByRole('table').className).toContain('body-long-large');
   });
   it('renders body as rowgroup', () => {
     render(
@@ -235,6 +240,12 @@ describe('<Table>', () => {
 
       expect(screen.getByRole('term')).toBeInTheDocument();
       expect(screen.getByRole('definition')).toBeInTheDocument();
+      expect(
+        screen
+          .getByRole('term')
+          .closest('dl')
+          ?.className.includes('table--compact-collapsed-description-list'),
+      ).toBe(true);
     });
 
     it('collapseKey label from head cell is used as description list term', async () => {

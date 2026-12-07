@@ -13,6 +13,7 @@ import { SortCell, type SortOrder, type TableSortCellProps } from './SortCell';
 import {
   Table as BaseTable,
   type TableAppearance,
+  type TableDensity,
   type TableProps,
   type TableSize,
 } from './Table';
@@ -43,6 +44,7 @@ Table.Foot = Foot;
 export { Table };
 
 export type {
+  TableDensity,
   TableCellProps,
   TableSize,
   TableAppearance,
