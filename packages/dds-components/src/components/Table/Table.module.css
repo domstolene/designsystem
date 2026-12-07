@@ -60,21 +60,21 @@
   }
 }
 
-.table--density--small {
+.table--density--tight {
   td,
   th {
-    padding: var(--dds-spacing-x0-25) var(--dds-spacing-x0-5);
+    padding: var(--dds-spacing-x0-5);
   }
 }
 
-.table--density--medium {
+.table--density--default {
   td,
   th {
     padding: var(--dds-spacing-x0-75);
   }
 }
 
-.table--density--large {
+.table--density--loose {
   td,
   th {
     padding: var(--dds-spacing-x1-5) var(--dds-spacing-x0-75);

@@ -8,6 +8,8 @@ import { CollapsibleTableContext } from './CollapsibleTable.context';
 import styles from './Table.module.css';
 
 export type TableSize = Extract<Size, 'small' | 'medium' | 'large'>;
+export type TableDensity = 'tight' | 'default' | 'loose';
+
 export type TableAppearance = 'default' | 'subtle';
 
 export type TableProps = {
@@ -18,16 +20,15 @@ export type TableProps = {
    */
   appearance?: TableAppearance;
   /**
-   * Størrelse på tabellen. Påvirker tetthet i cellene og font.
+   * Størrelse på tabellen. Påvirker fontstørrelsen.
    * @default "medium"
    */
   size?: TableSize;
   /**
    * Tetthet i cellene. Påvirker hvor mye luft det er i tabellcellene.
-   * Som standard følger tettheten størrelsen på tabellen.
-   * @default size
+   * @default "default"
    */
-  density?: TableSize;
+  density?: TableDensity;
   /**Spesifiserer om cellene i `<Head>` skal bli sticky ved scrolling. */
   stickyHeader?: boolean;
   /**
@@ -48,7 +49,7 @@ export type TableProps = {
 export const Table = ({
   appearance = 'default',
   size = 'medium',
-  density = size,
+  density = 'default',
   stickyHeader,
   withBorder = false,
   withDividers,
