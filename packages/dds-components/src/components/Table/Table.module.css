@@ -26,7 +26,13 @@
     color: var(--dds-color-text-default);
   }
 
-  thead tr:last-child th {
+  thead,
+  thead tr:last-child th,
+  thead
+    tr.row--collapsible-head--desktop:has(
+      + tr.row--collapsible-head--mobile:last-child
+    )
+    th {
     border-bottom: 1px solid var(--dds-color-border-subtle);
   }
 }
@@ -37,7 +43,7 @@
 
 .table--font--small {
   th {
-    font: var(--dds-font-heading-small);
+    font: var(--dds-font-heading-xsmall);
     letter-spacing: var(--dds-font-heading-xsmall-letter-spacing);
   }
 }
@@ -116,7 +122,7 @@
   }
 }
 
-.table--striped.table--small {
+.table--striped.table--font--small {
   .row--body {
     &:nth-of-type(odd) {
       background-color: var(--dds-color-surface-subtle);
@@ -128,7 +134,7 @@
   }
 }
 
-.table--collapsible--striped.table--small {
+.table--collapsible--striped.table--font--small {
   :nth-child(4n of .row--body.standard-row),
   :nth-child(4n-1 of .row--body.standard-row),
   :nth-child(even of .row--body.dl-row) {

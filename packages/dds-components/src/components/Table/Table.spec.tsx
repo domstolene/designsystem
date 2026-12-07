@@ -53,6 +53,23 @@ describe('<Table>', () => {
 
     expect(screen.getByRole('table').className).toContain('table--with-border');
   });
+  it.each(['small', 'medium', 'large'] as const)(
+    'defaults density to size %s',
+    size => {
+      render(<Table size={size} />);
+      const { className } = screen.getByRole('table');
+      expect(className).toContain(`table--density--${size}`);
+      expect(className).toContain(`table--font--${size}`);
+    },
+  );
+  it('allows density to differ from font size', () => {
+    render(<Table size="small" density="large" />);
+    const { className } = screen.getByRole('table');
+    expect(className).toContain('table--density--large');
+    expect(className).not.toContain('table--density--small');
+    expect(className).toContain('table--font--small');
+    expect(className).not.toContain('table--font--large');
+  });
   it('renders body as rowgroup', () => {
     render(
       <Table>

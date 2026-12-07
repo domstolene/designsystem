@@ -131,10 +131,19 @@ export const Row = ({
   if (type === 'head') {
     return (
       <>
-        <PlainRow ref={ref} {...sharedRowProps(hideBelowCn)}>
+        <PlainRow
+          ref={ref}
+          {...sharedRowProps(
+            cn(hideBelowCn, styles['row--collapsible-head--desktop']),
+          )}
+        >
           {children}
         </PlainRow>
-        <PlainRow {...sharedRowProps(hideAboveCn)}>
+        <PlainRow
+          {...sharedRowProps(
+            cn(hideAboveCn, styles['row--collapsible-head--mobile']),
+          )}
+        >
           <>
             {definingCells}
             <th className={styles['cell--head']}>
