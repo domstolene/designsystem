@@ -14,8 +14,8 @@ export type TableAppearance = 'default' | 'subtle';
 
 export type TableProps = {
   /**
-   * Utseende på tabellheaderen. Subtle gir headeren standard overflatefarge og
-   * en skillelinje under.
+   * Utseende på tabellheaderen og stripene. Ved subtle får oddetallsrader mørk
+   * overflate, mens default gir dem lys overflate.
    * @default "default"
    */
   appearance?: TableAppearance;

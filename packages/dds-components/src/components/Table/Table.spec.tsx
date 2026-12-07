@@ -53,6 +53,19 @@ describe('<Table>', () => {
 
     expect(screen.getByRole('table').className).toContain('table--with-border');
   });
+  it('uses the appearance class to determine the stripe colors', () => {
+    const { rerender } = render(<Table appearance="default" />);
+
+    expect(screen.getByRole('table').className).toContain(
+      'table--appearance--default',
+    );
+
+    rerender(<Table appearance="subtle" />);
+
+    expect(screen.getByRole('table').className).toContain(
+      'table--appearance--subtle',
+    );
+  });
   it('allows density to differ from font size', () => {
     render(<Table size="small" density="loose" />);
     const { className } = screen.getByRole('table');

@@ -14,6 +14,9 @@
 }
 
 .table--appearance--default {
+  --table-stripe-odd: var(--dds-color-surface-default);
+  --table-stripe-even: var(--dds-color-surface-subtle);
+
   .cell--head {
     background-color: var(--dds-color-brand-primary-subtle);
     color: var(--dds-color-text-on-primary-subtle);
@@ -21,6 +24,9 @@
 }
 
 .table--appearance--subtle {
+  --table-stripe-odd: var(--dds-color-surface-subtle);
+  --table-stripe-even: var(--dds-color-surface-default);
+
   .cell--head {
     background-color: var(--dds-color-surface-default);
     color: var(--dds-color-text-default);
@@ -92,11 +98,11 @@
 .table--striped {
   .row--body {
     &:nth-of-type(even) {
-      background-color: var(--dds-color-surface-subtle);
+      background-color: var(--table-stripe-even);
     }
 
     &:nth-of-type(odd) {
-      background-color: var(--dds-color-surface-default);
+      background-color: var(--table-stripe-odd);
     }
   }
 }
@@ -104,46 +110,24 @@
 .table--collapsible--striped {
   :nth-child(4n of .row--body.standard-row),
   :nth-child(4n-1 of .row--body.standard-row) {
-    background-color: var(--dds-color-surface-subtle);
+    background-color: var(--table-stripe-even);
   }
   :nth-child(4n-2 of .row--body.standard-row),
   :nth-child(4n-3 of .row--body.standard-row) {
-    background-color: var(--dds-color-surface-default);
+    background-color: var(--table-stripe-odd);
   }
 
   :nth-child(4n of .row--body.standard-row) + .row--body.dl-row,
   :nth-child(4n-1 of .row--body.standard-row) + .row--body.dl-row {
-    background-color: var(--dds-color-surface-subtle);
+    background-color: var(--table-stripe-even);
   }
 
   :nth-child(4n-2 of .row--body.standard-row) + .row--body.dl-row,
   :nth-child(4n-3 of .row--body.standard-row) + .row--body.dl-row {
-    background-color: var(--dds-color-surface-default);
+    background-color: var(--table-stripe-odd);
   }
 }
 
-.table--striped.table--font--small {
-  .row--body {
-    &:nth-of-type(odd) {
-      background-color: var(--dds-color-surface-subtle);
-    }
-
-    &:nth-of-type(even) {
-      background-color: var(--dds-color-surface-default);
-    }
-  }
-}
-
-.table--collapsible--striped.table--font--small {
-  :nth-child(4n of .row--body.standard-row),
-  :nth-child(4n-1 of .row--body.standard-row),
-  :nth-child(even of .row--body.dl-row) {
-    background-color: var(--dds-color-surface-default);
-  }
-  :nth-child(4n-2 of .row--body.standard-row),
-  :nth-child(4n-3 of .row--body.standard-row),
-  :nth-child(odd of .row--body.dl-row) {
-    background-color: var(--dds-color-surface-subtle);
   }
 
   :nth-child(4n of .row--body.standard-row) + .row--body.dl-row,
