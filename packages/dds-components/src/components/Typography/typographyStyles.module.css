@@ -328,6 +328,18 @@
   margin-bottom: var(--dds-spacing-x0-125);
 }
 
+:where(.label-small) {
+  margin: 0;
+  font: var(--dds-font-label-small);
+  letter-spacing: var(--dds-font-label-small-letter-spacing);
+  color: var(--dds-color-text-label);
+}
+
+:where(.label-small--margins) {
+  display: block;
+  margin-bottom: var(--dds-spacing-x0-125);
+}
+
 :where(.legend) {
   padding-inline: 0;
 }

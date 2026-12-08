@@ -93,7 +93,13 @@ export const TextArea = ({
 
   return (
     <div className={cn(className, inputStyles.container)} style={{ ...style }}>
-      {renderLabel({ label, htmlFor: uniqueId, readOnly, showRequiredStyling })}
+      {renderLabel({
+        label,
+        componentSize: 'medium',
+        htmlFor: uniqueId,
+        readOnly,
+        showRequiredStyling,
+      })}
       <Box
         as="textarea"
         width={inputWidth}

@@ -2,35 +2,40 @@ import { type LabelHTMLAttributes, type ReactNode } from 'react';
 
 import {
   type BaseComponentPropsWithChildren,
+  type ExtractStrict,
+  type Size,
   getBaseHTMLProps,
 } from '../../../types';
 import { RequiredMarker, cn } from '../../../utils';
 import { Icon } from '../../Icon';
 import { LockFilledIcon } from '../../Icon/icons';
-import { type CommonInlineTypographyProps, Typography } from '../Typography';
+import {
+  type CommonInlineTypographyProps,
+  Typography,
+  type TypographyLabelType,
+} from '../Typography';
 import styles from './Label.module.css';
 
-type PickedHTMLAttributes = Pick<
-  LabelHTMLAttributes<HTMLLabelElement>,
-  'htmlFor'
->;
-
-export interface BaseLabelProps {
-  /** Om input knyttet til ledeteksten er påkrevd; påvirker styling. */
-  showRequiredStyling?: boolean;
-  /** Om input knyttet til ledeteksten er `read-only`; påvirker styling. */
-  readOnly?: boolean;
-  /**Innhold som står etter ledeteksten (knapp med ekstra info e.l.). */
-  afterLabelContent?: ReactNode;
-}
+export type LabelSize = ExtractStrict<Size, 'small' | 'medium'>;
 
 export type LabelProps = BaseComponentPropsWithChildren<
   HTMLLabelElement,
-  BaseLabelProps & CommonInlineTypographyProps & PickedHTMLAttributes
+  {
+    /** Om input knyttet til ledeteksten er påkrevd; påvirker styling. */
+    showRequiredStyling?: boolean;
+    /** Om input knyttet til ledeteksten er `read-only`; påvirker styling. */
+    readOnly?: boolean;
+    /**Innhold som står etter ledeteksten (knapp med ekstra info e.l.). */
+    afterLabelContent?: ReactNode;
+    /**Typografistil basert på utvalget for HTML label tag.  */
+    typographyType?: TypographyLabelType;
+  } & CommonInlineTypographyProps &
+    Pick<LabelHTMLAttributes<HTMLLabelElement>, 'htmlFor'>
 >;
 
 export const Label = ({
   showRequiredStyling,
+  typographyType = 'label-medium',
   readOnly,
   id,
   className,
@@ -64,13 +69,13 @@ export const Label = ({
   };
   const render = afterLabelContent ? (
     <Typography
-      typographyType="label-medium"
+      typographyType={typographyType}
       as="div"
       withMargins={rest.withMargins}
     >
       <Typography
         {...labelProps}
-        typographyType="label-medium"
+        typographyType={typographyType}
         withMargins={false}
       >
         {content}
@@ -78,7 +83,7 @@ export const Label = ({
       {afterLabelContent}
     </Typography>
   ) : (
-    <Typography {...labelProps} typographyType="label-medium">
+    <Typography {...labelProps} typographyType={typographyType}>
       {content}
     </Typography>
   );
