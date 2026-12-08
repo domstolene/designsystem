@@ -2,6 +2,8 @@
 
 ## 25.3.0
 
+(2026-12-08)
+
 ### Minor Changes
 
 - 72f9f9f: Støtte for argument `initialFocus` i hook `useRoveFocus()`. Brukes når gruppen med roving fokus f.eks. åpnes med en knapp eller er alltid synlig. Brukes ikke når gruppen med roving fokus vises basert på fortløpende input i et felt.
