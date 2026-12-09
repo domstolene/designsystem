@@ -25,6 +25,9 @@ const meta = preview.meta({
       mapping: logoOptions,
       control: { type: 'select' },
     },
+    as: {
+      control: false,
+    },
     height: {
       control: { type: 'number' },
       table: categoryHtml,

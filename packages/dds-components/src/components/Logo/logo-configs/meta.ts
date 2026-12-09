@@ -47,17 +47,17 @@ export const courtsMeta = {
   coat: {
     nb: {
       alt: texts.courtsOfNorway.nb,
-      width: 144,
+      width: 145,
       height: DEFAULT_COURTS_LOGO_HEIGHT,
     },
     nn: {
       alt: texts.courtsOfNorway.nn,
-      width: 145,
+      width: 146,
       height: DEFAULT_COURTS_LOGO_HEIGHT,
     },
     en: {
       alt: texts.courtsOfNorway.en,
-      width: 146,
+      width: 149,
       height: DEFAULT_COURTS_LOGO_HEIGHT,
     },
     se: {
@@ -72,7 +72,7 @@ export const supremeMeta = {
   horisontal: {
     nb: {
       alt: texts.supremeCourt.nb,
-      width: 251,
+      width: 259,
       height: DEFAULT_SUPREME_HORISONTAL_LOGO_HEIGHT,
     },
     nn: {
@@ -94,7 +94,7 @@ export const supremeMeta = {
   coat: {
     nb: {
       alt: texts.supremeCourt.nb,
-      width: 265,
+      width: 272,
       height: DEFAULT_SUPREME_HORISONTAL_LOGO_HEIGHT,
     },
     nn: {
@@ -104,7 +104,7 @@ export const supremeMeta = {
     },
     en: {
       alt: texts.supremeCourt.en,
-      width: 348,
+      width: 349,
       height: DEFAULT_SUPREME_HORISONTAL_LOGO_HEIGHT,
     },
     se: {
@@ -116,17 +116,17 @@ export const supremeMeta = {
   vertical: {
     nb: {
       alt: texts.supremeCourt.nb,
-      width: 175,
+      width: 189,
       height: DEFAULT_SUPREME_VERTICAL_LOGO_HEIGHT,
     },
     nn: {
       alt: texts.supremeCourt.nn,
-      width: 175,
+      width: 176,
       height: DEFAULT_SUPREME_VERTICAL_LOGO_HEIGHT,
     },
     en: {
       alt: texts.supremeCourt.en,
-      width: 231,
+      width: 232,
       height: DEFAULT_SUPREME_VERTICAL_LOGO_HEIGHT,
     },
     se: {

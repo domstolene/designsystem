@@ -27,11 +27,12 @@ describe('<Footer>', () => {
     ).toBeInTheDocument();
   });
   it('renders polymorphic logo', () => {
-    portalRender(<FooterLogo as={CustomImg} height={100} />);
+    portalRender(<FooterLogo as={CustomImg} height={100} alt="Custom Logo" />);
 
     const img = screen.getByTestId('custom-img');
     expect(img).toBeInTheDocument();
     expect(img).toHaveAttribute('height', '100');
+    expect(img).toHaveAttribute('alt', 'Custom Logo');
   });
   it('renders custom logo', () => {
     render(

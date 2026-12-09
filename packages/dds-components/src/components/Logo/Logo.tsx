@@ -1,4 +1,4 @@
-import { type ElementType, type ImgHTMLAttributes } from 'react';
+import { type ComponentProps, type ElementType } from 'react';
 
 import { useLanguage } from '../../i18n';
 import { type Language } from '../../i18n/translation.types';
@@ -34,13 +34,13 @@ export type LogoProps<T extends ElementType = 'img'> =
        * Overstyrer default høyde på logoen.
        * Hvis denne er satt, men ikke `width`, beregnes bredden basert på logoens aspektforhold.
        */
-      height?: number | string;
+      height?: ComponentProps<'img'>['height'];
       /** HTML `width`.
        * Overstyrer default bredde på logoen.
        * Hvis denne er satt, men ikke `height`, beregnes høyden basert på logoens aspektforhold.
        */
-      width?: number | string;
-    } & Pick<ImgHTMLAttributes<HTMLImageElement>, 'loading'>
+      width?: ComponentProps<'img'>['width'];
+    } & Pick<ComponentProps<'img'>, 'loading' | 'src' | 'alt'>
   >;
 
 export const Logo = <T extends ElementType = 'img'>({
@@ -80,9 +80,9 @@ export const Logo = <T extends ElementType = 'img'>({
   return (
     <ElementAs
       as={as}
-      {...getBaseHTMLProps(id, className, style, htmlProps, rest)}
       src={src}
       alt={alt}
+      {...getBaseHTMLProps(id, className, style, htmlProps, rest)}
       height={dimensions.height}
       width={dimensions.width}
     />
