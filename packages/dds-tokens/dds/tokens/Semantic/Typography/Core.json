@@ -401,6 +401,16 @@
   "dds-font-label": {
     "medium": {
       "letter-spacing": {
+        "value": "{dds-font-letter-spacing.normal}",
+        "type": "letterSpacing"
+      },
+      "paragraph-spacing": {
+        "value": "{dds-font-paragraph-spacing.small}",
+        "type": "paragraphSpacing"
+      }
+    },
+    "small": {
+      "letter-spacing": {
         "value": "{dds-font-letter-spacing.loose}",
         "type": "letterSpacing"
       },

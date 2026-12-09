@@ -343,8 +343,10 @@
   --dds-font-lead-medium-paragraph-spacing: 0.66em;
   --dds-font-code-medium-letter-spacing: 0em;
   --dds-font-code-medium-paragraph-spacing: 1em;
-  --dds-font-label-medium-letter-spacing: 0.01em;
+  --dds-font-label-medium-letter-spacing: 0em;
   --dds-font-label-medium-paragraph-spacing: 1em;
+  --dds-font-label-small-letter-spacing: 0em;
+  --dds-font-label-small-paragraph-spacing: 1em;
   --dds-font-body-short-large-letter-spacing: 0em;
   --dds-font-body-short-large-paragraph-spacing: 1em;
   --dds-font-body-short-medium-letter-spacing: 0em;
