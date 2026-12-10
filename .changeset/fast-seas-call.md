@@ -2,4 +2,8 @@
 '@norges-domstoler/dds-components': minor
 ---
 
-Utvider TableProps med appearance, density og withBorder. Appearance brukes til å bestemme utseendet på tabellheaderen. Density brukes til å bestemme padding i tabellcellene. WithBorder brukes til å bestemme om en synlig border skal omkranse hele tabellen.
+Ender hvordan prop `size` fungerer i `<Table>`. Den påvirker kun tekststørrelse. Utvider `TableProps` med nye props som håndterer ulike visuelle egenskaper:
+
+- `appearance` - bestemmer det visuelly inntrykket.
+- `density` - bestemmer padding i tabellcellene.
+- `withBorder` - bestemmer om en synlig border skal omkranse hele tabellen.
