@@ -10,7 +10,13 @@ import { Foot, type TableFootProps } from './Foot';
 import { Head, type TableHeadProps } from './Head';
 import { Row, type TableRowProps, type TableRowType } from './Row';
 import { SortCell, type SortOrder, type TableSortCellProps } from './SortCell';
-import { Table as BaseTable, type TableProps, type TableSize } from './Table';
+import {
+  Table as BaseTable,
+  type TableAppearance,
+  type TableDensity,
+  type TableProps,
+  type TableSize,
+} from './Table';
 import { TableWrapper } from './TableWrapper';
 
 type TableCompoundProps = typeof BaseTable & {
@@ -38,8 +44,10 @@ Table.Foot = Foot;
 export { Table };
 
 export type {
+  TableDensity,
   TableCellProps,
   TableSize,
+  TableAppearance,
   TableProps,
   TableRowProps,
   TableRowType,
