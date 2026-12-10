@@ -45,6 +45,8 @@
 
 .table--with-border {
   border: 1px solid var(--dds-color-border-subtle);
+  border-radius: var(--dds-border-radius-surface);
+  border-collapse: separate;
 }
 
 .table--font--small {
