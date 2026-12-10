@@ -47,14 +47,20 @@ function TestComponent({ link, item, span, toggle }: props) {
 }
 
 describe('<OverflowMenu>', () => {
-  it('renders context menu item as link', () => {
+  it('renders context menu item as link', async () => {
     portalRender(<TestComponent link={link} />);
-    const aElement = screen.getByText(text);
+
+    await userEvent.click(screen.getByRole('button'));
+
+    const aElement = screen.getByRole('menuitem', { name: text });
     expect(aElement).toBeInTheDocument();
     expect(aElement).toHaveAttribute('href', href);
   });
-  it('renders static username', () => {
+  it('renders static username', async () => {
     portalRender(<TestComponent span={{ children: text }} />);
+
+    await userEvent.click(screen.getByRole('button'));
+
     const element = screen.getByText(text);
     expect(element).toBeInTheDocument();
   });
@@ -81,10 +87,10 @@ describe('<OverflowMenu>', () => {
 
     const menuButton = screen.getByRole('button');
     await userEvent.click(menuButton);
-    expect(event).not.toBeCalled();
+    expect(event).not.toHaveBeenCalled();
 
     await userEvent.click(menuButton);
-    expect(event).toBeCalled();
+    expect(event).toHaveBeenCalled();
   });
 
   it('calls onOpen event button click', async () => {
@@ -99,7 +105,7 @@ describe('<OverflowMenu>', () => {
     const menuButton = screen.getByRole('button');
     await userEvent.click(menuButton);
 
-    expect(event).toBeCalled();
+    expect(event).toHaveBeenCalled();
   });
 
   it('hides menu after Esc keydown', async () => {

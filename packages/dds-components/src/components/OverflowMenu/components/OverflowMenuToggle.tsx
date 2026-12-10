@@ -28,7 +28,13 @@ export const OverflowMenuToggle = ({
       <DropdownItem
         className={className}
         style={style}
-        onClick={() => itemRef.current?.click()}
+        onClick={event => {
+          if (
+            !itemRef.current?.closest('label')?.contains(event.target as Node)
+          ) {
+            itemRef.current?.click();
+          }
+        }}
       >
         <Toggle
           {...rest}

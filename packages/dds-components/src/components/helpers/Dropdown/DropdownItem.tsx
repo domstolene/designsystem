@@ -103,16 +103,16 @@ export const DropdownItem = <T extends DropdownItemT = 'span'>({
       gridTemplateColumns: 'min-content auto min-content 1fr',
     },
     'text-sub-badge': {
-      gridTemplateAreas: `"text badge" "sub sub"`,
-      gridTemplateColumns: '1fr min-content',
+      gridTemplateAreas: `"text badge ." "sub sub ."`,
+      gridTemplateColumns: 'auto min-content 1fr',
     },
     'icon-text-badge': {
-      gridTemplateAreas: `"icon text badge" `,
-      gridTemplateColumns: 'min-content min-content min-content',
+      gridTemplateAreas: `"icon text badge ." `,
+      gridTemplateColumns: 'min-content auto min-content 1fr',
     },
     'text-badge': {
-      gridTemplateAreas: `"text badge" `,
-      gridTemplateColumns: 'min-content min-content',
+      gridTemplateAreas: `"text badge ." `,
+      gridTemplateColumns: 'auto min-content 1fr',
     },
   };
 
