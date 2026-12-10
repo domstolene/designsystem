@@ -1,4 +1,8 @@
-import { type LabelHTMLAttributes, type ReactNode } from 'react';
+import {
+  type ElementType,
+  type LabelHTMLAttributes,
+  type ReactNode,
+} from 'react';
 
 import {
   type BaseComponentPropsWithChildren,
@@ -29,6 +33,8 @@ export type LabelProps = BaseComponentPropsWithChildren<
     afterLabelContent?: ReactNode;
     /**Typografistil basert på utvalget for HTML label tag.  */
     typographyType?: TypographyLabelType;
+    /**Returnerer komponenten som en `<span>` til bruk der semantisk `<label>` ikke støttes, som grupperinger. */
+    asSpan?: boolean;
   } & CommonInlineTypographyProps &
     Pick<LabelHTMLAttributes<HTMLLabelElement>, 'htmlFor'>
 >;
@@ -43,6 +49,7 @@ export const Label = ({
   htmlProps,
   children,
   afterLabelContent,
+  asSpan,
   ...rest
 }: LabelProps) => {
   const content = (
@@ -54,8 +61,7 @@ export const Label = ({
           className={styles['read-only__icon']}
         />
       )}
-      {children}
-      {showRequiredStyling && <RequiredMarker />}
+      {children} {showRequiredStyling && <RequiredMarker />}
     </>
   );
   const labelProps = {
@@ -66,6 +72,7 @@ export const Label = ({
       htmlProps,
       rest,
     ),
+    as: asSpan ? ('span' as ElementType) : undefined,
   };
   const render = afterLabelContent ? (
     <Typography
