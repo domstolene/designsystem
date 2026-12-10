@@ -51,12 +51,6 @@ export default definePreview({
   parameters: {
     a11y: { test: 'error' },
     controls: { sort: 'requiredFirst' },
-    options: {
-      storySort: {
-        method: 'alphabetical',
-        order: ['Introduksjon', '*', ['Introduksjon', 'Changelog']],
-      },
-    },
     docs: {
       container: ({
         children,

@@ -46,6 +46,12 @@ export default defineMain({
         prop.parent ? !/node_modules/.test(prop.parent.fileName) : true,
     },
   },
+  storySorts: [
+    {
+      method: 'alphabetical',
+      order: ['Introduksjon', '*', ['Introduksjon', 'Changelog']],
+    },
+  ],
 });
 
 function getAbsolutePath(value: string): string {

@@ -4,7 +4,7 @@ import { Typography } from '..';
 import { categoryHtml } from '../../../storybook';
 import { blockTgCommonArgTypes } from '../storybook-utils/storyUtils';
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { href?: string; target?: string } }>().meta({
   title: 'dds-components/Components/Typography/Typography',
   component: Typography,
   argTypes: {

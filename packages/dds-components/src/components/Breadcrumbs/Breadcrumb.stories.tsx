@@ -6,7 +6,7 @@ import { StoryVStack } from '../layout/Stack/storybook-utils';
 
 import { Breadcrumb } from '.';
 
-const meta = preview.meta({
+const meta = preview.type<{ args: { href?: string } }>().meta({
   title: 'dds-components/Components/Breadcrumbs/Breadcrumb',
   component: Breadcrumb,
   argTypes: {
