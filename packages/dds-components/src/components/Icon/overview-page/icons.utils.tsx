@@ -151,6 +151,7 @@ import searchSvg from '../svg/search.svg?raw';
 import sectionSvg from '../svg/section.svg?raw';
 import settingsSvg from '../svg/settings.svg?raw';
 import smsSvg from '../svg/sms.svg?raw';
+import sparklesSvg from '../svg/sparkles.svg?raw';
 import starSvg from '../svg/star.svg?raw';
 import starFilledSvg from '../svg/starFilled.svg?raw';
 import stickynoteSvg from '../svg/stickynote.svg?raw';
@@ -1610,6 +1611,20 @@ export const iconMeta: Record<TrimmedIconName, IconMeta> = {
       'message',
     ],
     svg: smsSvg,
+  },
+  Sparkles: {
+    category: 'Settings and tools',
+    tags: [
+      'sparkles',
+      'stjerner',
+      'glitter',
+      'glimmer',
+      'ai',
+      'ki',
+      'kunstig intelligens',
+      'artificial intelligence',
+    ],
+    svg: sparklesSvg,
   },
   StarFilled: {
     category: 'Settings and tools',

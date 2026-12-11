@@ -23,13 +23,7 @@ export const TG_BODY_TYPES = [
   ...TG_BODY_LONG_TYPES,
 ] as const;
 
-export const TG_LEAD_TYPES = ['lead-medium'] as const;
-
-export type TypographyBodyShortType = (typeof TG_BODY_SHORT_TYPES)[number];
-
-export type TypographyBodyLongType = (typeof TG_BODY_LONG_TYPES)[number];
-
-export type TypographyBodyType = (typeof TG_BODY_TYPES)[number];
+export const TG_LABEL_TYPES = ['label-small', 'label-medium'] as const;
 
 export const TG_HEADING_TYPES = [
   'heading-xxsmall',
@@ -41,13 +35,21 @@ export const TG_HEADING_TYPES = [
   'heading-xxlarge',
 ] as const;
 
+export const TG_LEAD_TYPES = ['lead-medium'] as const;
+
+export type TypographyBodyShortType = (typeof TG_BODY_SHORT_TYPES)[number];
+
+export type TypographyBodyLongType = (typeof TG_BODY_LONG_TYPES)[number];
+
+export type TypographyBodyType = (typeof TG_BODY_TYPES)[number];
+
 export type TypographyHeadingType = (typeof TG_HEADING_TYPES)[number];
 
 export type TypographyLeadType = (typeof TG_LEAD_TYPES)[number];
 
 export type TypographyAnchorType = 'a';
 
-export type TypographyLabelType = 'label-medium';
+export type TypographyLabelType = (typeof TG_LABEL_TYPES)[number];
 
 export type OtherTypographyType =
   TypographyHeadingType | TypographyBodyType | TypographyLeadType;

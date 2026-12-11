@@ -218,6 +218,7 @@ export const TextInput = ({
       {renderLabel({
         label,
         htmlFor: uniqueId,
+        componentSize,
         showRequiredStyling,
         readOnly,
         afterLabelContent,

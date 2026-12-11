@@ -77,6 +77,7 @@ export function DateInput({
     >
       {renderLabel({
         ...labelProps,
+        componentSize,
         label: props.label,
         showRequiredStyling: required,
         readOnly,

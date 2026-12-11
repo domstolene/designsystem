@@ -298,7 +298,8 @@
   --dds-size-12: 3.25rem;
   --dds-size-13: 3.5rem;
   --dds-size-14: 3.75rem;
-  --dds-font-label-medium: 400 1rem/1.3 Poppins, Arial, sans-serif; /* Label for form components */
+  --dds-font-label-medium: 400 1.125rem/1.3 Poppins, Arial, sans-serif; /* Medium label for form components */
+  --dds-font-label-small: 400 1rem/1.3 Poppins, Arial, sans-serif; /* Small label for form components */
   --dds-font-body-long-xsmall: 400 0.875rem/1.5 Poppins, Arial, sans-serif; /* Xsmall body text for editorial content */
   --dds-font-body-long-small: 400 1rem/1.5 Poppins, Arial, sans-serif; /* Small body text for editorial content */
   --dds-font-body-long-medium: 400 1.125rem/1.5 Poppins, Arial, sans-serif; /* Default body text for editorial content */
@@ -342,8 +343,10 @@
   --dds-font-lead-medium-paragraph-spacing: 0.66em;
   --dds-font-code-medium-letter-spacing: 0em;
   --dds-font-code-medium-paragraph-spacing: 1em;
-  --dds-font-label-medium-letter-spacing: 0.01em;
+  --dds-font-label-medium-letter-spacing: 0em;
   --dds-font-label-medium-paragraph-spacing: 1em;
+  --dds-font-label-small-letter-spacing: 0em;
+  --dds-font-label-small-paragraph-spacing: 1em;
   --dds-font-body-short-large-letter-spacing: 0em;
   --dds-font-body-short-large-paragraph-spacing: 1em;
   --dds-font-body-short-medium-letter-spacing: 0em;

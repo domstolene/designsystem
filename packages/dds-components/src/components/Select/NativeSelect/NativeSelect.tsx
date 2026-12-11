@@ -124,6 +124,7 @@ export const NativeSelect = ({
     <div className={className} style={style}>
       {renderLabel({
         label,
+        componentSize,
         htmlFor: uniqueId,
         showRequiredStyling,
         readOnly,

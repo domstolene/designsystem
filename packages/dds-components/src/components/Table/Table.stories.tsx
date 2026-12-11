@@ -90,6 +90,30 @@ export const WithDividers = meta.story({
   ),
 });
 
+export const SubtleAppearanceWithBorder = meta.story({
+  args: { appearance: 'subtle', withBorder: true },
+  render: args => (
+    <Table.Wrapper>
+      <Table {...args}>
+        <Table.Head>
+          <Table.Row>{mappedHeaderCells}</Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {mapCellContents(data, headerCells).map(row => (
+            <Table.Row key={row.toString()}>
+              {row.map(cellContent => (
+                <Table.Cell key={`body-${cellContent}`}>
+                  {cellContent}
+                </Table.Cell>
+              ))}
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </Table.Wrapper>
+  ),
+});
+
 export const WithoutStripes = meta.story({
   render: args => (
     <Table.Wrapper>

@@ -8,9 +8,9 @@ import {
 import { convertBooleanishToBoolean } from '../../../types/Booleanish';
 import { cn } from '../../../utils';
 import { renderInputMessage } from '../../InputMessage';
+import { renderLabel } from '../../Typography/Label/Label.utils';
 import { type SelectionControlGroupCommonProps } from '../common/SelectionControl.types';
 import styles from '../SelectionControl.module.css';
-import { renderGroupLabel } from '../SelectionControl.styles';
 import {
   RadioButtonGroupContext,
   type RadioButtonGroupContextProps,
@@ -98,11 +98,13 @@ export const RadioButtonGroup = <T extends string | number = string>({
         rest,
       )}
     >
-      {renderGroupLabel({
+      {renderLabel({
+        asSpan: true,
         label,
         id: uniqueGroupId,
         readOnly,
         showRequiredStyling,
+        componentSize: size,
       })}
       {renderInputMessage({ tip, tipId })}
       <RadioButtonGroupContext value={{ ...contextProps }}>
