@@ -91,6 +91,8 @@ export type SelectProps<Option = unknown, IsMulti extends boolean = false> = {
   'data-testid'?: string;
   /**Ref til komponenten. */
   ref?: SelectForwardRefType<Option, IsMulti>;
+  /** Bruk `hasOverriddenValue` når systemet har endret verdien uten at brukeren har gjort noe. Bruk ikke denne prop ved reset. */
+  hasOverriddenValue?: boolean;
 } & CommonInputProps &
   InputIconProps &
   Pick<HTMLAttributes<HTMLInputElement>, 'aria-required'> &
@@ -131,6 +133,7 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
   instanceId,
   afterLabelContent,
   hideSelectedOptions,
+  hasOverriddenValue = false,
   ...rest
 }: SelectProps<Option, IsMulti>) {
   const themeContext = useContext(ThemeContext);
@@ -266,7 +269,12 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
     menuPortalTarget: portalTarget,
     menuPlacement,
     classNamePrefix: prefix,
-    styles: getCustomStyles<Option>(componentSize, hasErrorMessage, readOnly),
+    styles: getCustomStyles<Option>(
+      componentSize,
+      hasErrorMessage,
+      readOnly,
+      hasOverriddenValue,
+    ),
     filterOption: (option, inputValue) => {
       const { label } = option;
       return searchFilter(label, inputValue) || inputValue === '';

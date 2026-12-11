@@ -105,6 +105,12 @@ export const Overview: Story = {
             label="Med hjelpetekst"
             tip="Dette er en hjelpetekst"
           />
+          <Select
+            {...args}
+            label="Med hasOverriddenValue"
+            value={options[3]}
+            hasOverriddenValue
+          />
         </StoryVStack>
         <StoryVStack>
           <Select {...args} label="IsDisabled" isDisabled value={options[3]} />

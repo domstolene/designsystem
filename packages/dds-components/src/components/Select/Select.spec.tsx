@@ -7,6 +7,17 @@ import { portalRender } from '../../test.utils';
 import { Select } from './Select';
 
 describe('<Select>', () => {
+  const getControlCss = (control: HTMLElement) => {
+    const className = Array.from(control.classList).find(c =>
+      c.startsWith('css-'),
+    );
+    const styles = Array.from(document.querySelectorAll('style'))
+      .map(style => style.textContent)
+      .join('');
+    const rule = styles.match(new RegExp(`\\.${className}\\{[^}]*\\}`));
+    return rule?.[0] ?? '';
+  };
+
   it('throws when used without ThemeProvider', () => {
     expect(() => render(<Select options={[]} />)).toThrow(
       'Select must be used within a ThemeProvider',
@@ -144,5 +155,32 @@ describe('<Select>', () => {
       screen.getByRole('button', { name: 'Velg alternativ 2' }),
     );
     expect(combobox).toHaveAccessibleDescription(option2.label);
+  });
+
+  it('keeps the value and shows warning background when hasOverriddenValue is true', () => {
+    const option = { label: 'alt', value: 'alt' };
+    portalRender(
+      <Select
+        options={[option]}
+        value={option}
+        data-testid="dropdown"
+        hasOverriddenValue
+      />,
+    );
+
+    expect(screen.getByRole('combobox')).toHaveAccessibleDescription(
+      option.label,
+    );
+    expect(getControlCss(screen.getByTestId('dropdown-control'))).toMatch(
+      /background-color:\s*var\(--dds-color-surface-warning-default\)/,
+    );
+  });
+
+  it('does not show warning background when hasOverriddenValue is not set', () => {
+    portalRender(<Select options={[]} data-testid="dropdown" />);
+
+    expect(getControlCss(screen.getByTestId('dropdown-control'))).not.toMatch(
+      /surface-warning-default/,
+    );
   });
 });

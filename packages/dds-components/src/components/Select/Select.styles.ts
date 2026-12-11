@@ -74,6 +74,7 @@ export const getCustomStyles = <TOption>(
   size: InputSize,
   hasError: boolean,
   isReadOnly?: boolean,
+  hasOverriddenValue?: boolean,
 ): Partial<StylesConfig<TOption, boolean, GroupBase<TOption>>> => ({
   control: (provided, state) => ({
     position: 'relative',
@@ -100,6 +101,9 @@ export const getCustomStyles = <TOption>(
         borderColor: 'var(--dds-color-border-danger)',
         boxShadow: '0 0 0 1px var(--dds-color-border-danger)',
       },
+    }),
+    ...(hasOverriddenValue && {
+      backgroundColor: 'var(--dds-color-surface-warning-default)',
     }),
     '&:focus-within': {
       ...focusVisible,
