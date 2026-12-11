@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import semver from 'semver';
+import { intersects } from 'semver';
 import { describe, expect, it } from 'vitest';
 
 import packageJson from '../../package.json';
@@ -42,7 +42,7 @@ describe('@internationalized/date', () => {
         depPkg.dependencies?.['@internationalized/date'] ??
         depPkg.peerDependencies?.['@internationalized/date'];
 
-      if (declared && !semver.intersects(declared, expected)) {
+      if (declared && !intersects(declared, expected)) {
         offenders.push({ name: dep, declared });
       }
     }
