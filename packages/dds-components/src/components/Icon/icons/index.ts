@@ -140,6 +140,7 @@ export * from './search';
 export * from './section';
 export * from './settings';
 export * from './sms';
+export * from './sparkles';
 export * from './star';
 export * from './starFilled';
 export * from './starHalfFilled';
