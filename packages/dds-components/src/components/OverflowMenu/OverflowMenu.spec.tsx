@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -47,6 +47,16 @@ function TestComponent({ link, item, span, toggle }: props) {
 }
 
 describe('<OverflowMenu>', () => {
+  it('throws if used outside DdsProvider', () => {
+    expect(() =>
+      render(
+        <OverflowMenuGroup>
+          <Button /> <OverflowMenu />
+        </OverflowMenuGroup>,
+      ),
+    ).toThrow('OverflowMenu must be used within a DdsProvider');
+  });
+
   it('renders context menu item as link', async () => {
     portalRender(<TestComponent link={link} />);
 
@@ -121,7 +131,7 @@ describe('<OverflowMenu>', () => {
     expect(elQuery).not.toBeInTheDocument();
   });
 
-  it('hides on click outside', async () => {
+  it('hides menu on click outside', async () => {
     const user = userEvent.setup();
     portalRender(
       <>
@@ -180,7 +190,79 @@ describe('<OverflowMenu>', () => {
     expect(menu).toBeInTheDocument();
     expect(host.contains(menu)).toBe(true);
   });
+  describe('focus management', () => {
+    it('menu button gets focus', async () => {
+      portalRender(
+        <OverflowMenuGroup>
+          <Button />
+          <OverflowMenu />
+        </OverflowMenuGroup>,
+      );
 
+      const menuButton = screen.getByRole('button');
+      await userEvent.keyboard('{Tab}');
+      expect(menuButton).toHaveFocus();
+    });
+    it('opens menu with keyboard', async () => {
+      portalRender(
+        <OverflowMenuGroup>
+          <Button />
+          <OverflowMenu />
+        </OverflowMenuGroup>,
+      );
+
+      await userEvent.keyboard('{Tab}');
+      await userEvent.keyboard('{Enter}');
+      const menu = screen.getByRole('menu');
+      expect(menu).toHaveAttribute('aria-hidden', 'false');
+    });
+    it('focuses the first menu item when opened', async () => {
+      portalRender(
+        <OverflowMenuGroup>
+          <Button />
+          <OverflowMenu>
+            <OverflowMenuList>
+              <OverflowMenuButton></OverflowMenuButton>
+              <OverflowMenuButton></OverflowMenuButton>
+            </OverflowMenuList>
+          </OverflowMenu>
+        </OverflowMenuGroup>,
+      );
+
+      await userEvent.keyboard('{Tab}');
+      await userEvent.keyboard('{Enter}');
+
+      const firstMenuItem = screen.getAllByRole('menuitem')[0];
+      expect(firstMenuItem).toHaveFocus();
+    });
+    it('does not focus the first menu item when initially open', async () => {
+      portalRender(
+        <OverflowMenuGroup isInitiallyOpen>
+          <Button />
+          <OverflowMenu>
+            <OverflowMenuList>
+              <OverflowMenuButton></OverflowMenuButton>
+              <OverflowMenuButton></OverflowMenuButton>
+            </OverflowMenuList>
+          </OverflowMenu>
+        </OverflowMenuGroup>,
+      );
+
+      const firstMenuItem = screen.getAllByRole('menuitem')[0];
+      expect(firstMenuItem).not.toHaveFocus();
+    });
+
+    it('hides menu after focus leaves the menu', async () => {
+      portalRender(<TestComponent />);
+
+      await userEvent.keyboard('{Tab}');
+      await userEvent.keyboard('{Enter}');
+      await userEvent.keyboard('{Tab}');
+
+      const menu = screen.queryByRole('menu');
+      expect(menu).not.toBeInTheDocument();
+    });
+  });
   describe('<OverflowMenuButton>', () => {
     it('renders context menu item as button', () => {
       portalRender(<TestComponent item={item} />);

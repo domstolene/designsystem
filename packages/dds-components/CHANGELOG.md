@@ -1,5 +1,40 @@
 # @norges-domstoler/dds-components
 
+## 25.3.0
+
+(2026-12-08)
+
+### Minor Changes
+
+- 72f9f9f: Støtte for argument `initialFocus` i hook `useRoveFocus()`. Brukes når gruppen med roving fokus f.eks. åpnes med en knapp eller er alltid synlig. Brukes ikke når gruppen med roving fokus vises basert på fortløpende input i et felt.
+
+### Patch Changes
+
+- 2c8fcb3: Oppdaterer read-only Toggle til å ha samme styling som disabled Toggle.
+- 72f9f9f: Fikser feil håndtering av roving fokus i komponenter som bruker det, samt oppdaterer docs. Endret til riktig oppførsel:
+
+  - `<Tabs>`: implementasjon med initiell fokus på hele fanelisten fulgte ikke standard WAI-ARIA APG mønster. Skjermleser kunne dermed ikke lese informasjonen til riktig tidspunkt. Endret slik at `Tab` tast gir fokus til den aktive fanen i fanelisten istedet.
+  - `<OverflowMenu>`: endrer til at når menyknappen trykkes og menyen åpnes får første elementet fokus med en gang. Dette følger standard WAI-ARIA APG.
+  - `<SearchSuggestions>`: fikser roller slik at skjermleser kan bytte fra browse-modus til fokus-modus og forslagene kan velges. Fikser også at fokus returneres til inputfeltet ved `Tab+Shift`, og at et forslag blir valgt og fokus returnert til inputfeltet ved `Space`.
+
+## 25.2.2
+
+(2026-12-02)
+
+### Patch Changes
+
+- eff7e01: Fikser hover for `<Button>` når `as` er anchor tag eller andre elementer
+
+## 25.2.1
+
+(2026-11-26)
+
+### Patch Changes
+
+- e38a45a: Setter default typografi i `<Popover>` slik at den ikke ved uhell arver fra forelder som tabellheader o.l.
+- a1af243: Fikser feil retning i sorteringsikoner i `<FilterCell>`.
+- 7161521: Fikser for lite ikon i "Legg til fane"-knappen i `<Tabs>`.
+
 ## 25.2.0
 
 (2026-11-24)

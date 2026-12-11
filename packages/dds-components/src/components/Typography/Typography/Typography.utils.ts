@@ -2,12 +2,7 @@ import { type ElementType } from 'react';
 
 import { type TextColor, isTextColor } from '../../../utils';
 import typographyStyles from '../typographyStyles.module.css';
-import {
-  type InlineElement,
-  TG_HEADING_TYPES,
-  type TypographyHeadingType,
-  type TypographyType,
-} from './Typography.types';
+import { type TypographyType } from './Typography.types';
 
 export const getElementType = (element: TypographyType): ElementType => {
   switch (element) {
@@ -42,12 +37,6 @@ export const getElementType = (element: TypographyType): ElementType => {
   }
 };
 
-export const isHeading = (
-  type: TypographyType,
-): type is TypographyHeadingType => {
-  return TG_HEADING_TYPES.includes(type as TypographyHeadingType);
-};
-
 export const isLegend = (as: ElementType): boolean => {
   return as === 'legend';
 };
@@ -55,65 +44,6 @@ export const isLegend = (as: ElementType): boolean => {
 export const isCaption = (as: ElementType): boolean => {
   return as === 'caption';
 };
-
-export const inlineElements: Array<ElementType> = [
-  'a',
-  'abbr',
-  'audio',
-  'b',
-  'bdi',
-  'bdo',
-  'big',
-  'br',
-  'button',
-  'canvas',
-  'cite',
-  'code',
-  'data',
-  'datalist',
-  'del',
-  'dfn',
-  'em',
-  'embed',
-  'i',
-  'iframe',
-  'img',
-  'input',
-  'ins',
-  'kbd',
-  'label',
-  'map',
-  'mark',
-  'meter',
-  'noscript',
-  'object',
-  'output',
-  'picture',
-  'progress',
-  'q',
-  'ruby',
-  's',
-  'samp',
-  'script',
-  'select',
-  'slot',
-  'small',
-  'span',
-  'strong',
-  'sub',
-  'sup',
-  'svg',
-  'template',
-  'textarea',
-  'time',
-  'u',
-  'var',
-  'video',
-  'wbr',
-];
-
-export const isInlineElement = (as: ElementType): as is InlineElement =>
-  inlineElements.indexOf(as) !== -1;
 
 export const getColorCn = (color?: TextColor) => {
   if (!isTextColor(color)) return null;
