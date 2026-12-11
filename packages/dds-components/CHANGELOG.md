@@ -1,5 +1,23 @@
 # @norges-domstoler/dds-components
 
+## 26.0.0
+
+### Major Changes
+
+- 6021faf: Ledetekst i alle inputkomponenter (`<TextInput>`, `<Checkbox>` osv.) får størrelsen sin justert; størrelsene `xsmall` og `small` bruker typografitypen `label-small`, mens `medium` og `large` bruker `label-medium`. Dette vil påvirke den totale høyden til komponentene.
+
+### Minor Changes
+
+- 6021faf: `<Label>` støtter ny prop `typographyType` med verdier `label-medium` (default) og `label-small`. Som følge støtter `<Typography>` ny verdi `label-small` i sin `typographyType` prop. `label-medium` er nå lik størrelse `body-<x>-medium` og `label-small` er lik `body-<x>-small`.
+- 07eb697: Ender hvordan prop `size` fungerer i `<Table>`. Den påvirker kun tekststørrelse. Utvider `TableProps` med nye props som håndterer ulike visuelle egenskaper:
+
+  - `appearance` - bestemmer det visuelly inntrykket.
+  - `density` - bestemmer padding i tabellcellene.
+  - `withBorder` - bestemmer om en synlig border skal omkranse hele tabellen.
+
+- 137834c: Nytt ikon: Sparkles. Kan indikere KI-bruk.
+- f96d46e: Ny prop `asSpan` i `<Label>`. Gjør at komponenten returnerer en `<span>` til bruk der semantisk `<label>` ikke støttes, som grupperinger.
+
 ## 25.3.0
 
 (2026-12-08)
