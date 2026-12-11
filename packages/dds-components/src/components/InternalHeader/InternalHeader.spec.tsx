@@ -85,7 +85,7 @@ describe('<InternalHeader>', () => {
     expect(element).toBeInTheDocument();
   });
 
-  it('has a user link in context menu', () => {
+  it('has a user link in context menu', async () => {
     const name = 'name';
     const href = '#';
     const user = {
@@ -94,7 +94,11 @@ describe('<InternalHeader>', () => {
     };
 
     portalRender(<InternalHeader user={user} />);
-    const element = screen.getByText(name);
+    const contextMenuButton = screen.getByRole('button', {
+      name: /åpne meny/i,
+    });
+    await userEvent.click(contextMenuButton);
+    const element = screen.getByRole('menuitem', { name: name });
     expect(element).toHaveAttribute('href', href);
   });
 });
