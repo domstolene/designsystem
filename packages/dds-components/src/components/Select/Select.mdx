@@ -215,6 +215,25 @@ Komponenten har default bredde. Dette gjør at valgte alternativer ved `isMulti`
 
 <Canvas of={MultiSelectStories.WithFitContent} />
 
+## Eksempler
+
+### Overstyrt verdi
+
+Bruk `hasOverriddenValue` når systemet har endret verdien uten at brukeren har gjort et valg i feltet. Feltet får en gul bakgrunn og viser teksten «Verdien er endret av systemet.» under nedtrekkslisten. Teksten inngår også i feltets tilgjengelige beskrivelse.
+
+Ikke bruk `hasOverriddenValue` når brukeren selv har valgt verdien, eller når feltet er tomt eller tilbakestilt. Prop-en endrer ikke den valgte verdien.
+
+<Canvas of={SelectStories.Overview} />
+
+<Source
+  code={`<Select
+  label="Saksbehandler"
+  options={employees}
+  value={selectedEmployee}
+  hasOverriddenValue
+/>`}
+/>
+
 ## Retningslinjer
 
 - Det kan være lurt å lagre kladd av input i skjemaet brukeren fyller ut.

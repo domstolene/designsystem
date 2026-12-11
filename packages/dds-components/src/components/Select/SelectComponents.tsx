@@ -1,4 +1,10 @@
-import React, { type JSX, type ReactNode } from 'react';
+import React, {
+  Children,
+  type JSX,
+  type ReactNode,
+  cloneElement,
+  isValidElement,
+} from 'react';
 import {
   type ClearIndicatorProps,
   type ControlProps,
@@ -8,10 +14,11 @@ import {
   type NoticeProps,
   type OptionProps,
   type SingleValueProps,
+  type ValueContainerProps,
   components,
 } from 'react-select';
 
-import { cn } from '../../utils';
+import { cn, spaceSeparatedIdListGenerator } from '../../utils';
 import { type InputSize } from '../helpers/Input';
 import inputStyles from '../helpers/Input/Input.module.css';
 import { Icon, type SvgIcon } from '../Icon';
@@ -28,6 +35,7 @@ const {
   DropdownIndicator,
   MultiValueRemove,
   Control,
+  ValueContainer,
 } = components;
 
 export const DDSOption = <TValue, IsMulti extends boolean>({
@@ -146,6 +154,10 @@ type DDSInputProps<TOption, IsMulti extends boolean> = InputProps<
   ariaDescribedby?: string;
 };
 
+function getOverriddenValueId(selectProps: object) {
+  return (selectProps as { overriddenValueId?: string }).overriddenValueId;
+}
+
 export const DDSInput = <TOption, IsMulti extends boolean>({
   ariaInvalid,
   ariaDescribedby,
@@ -154,9 +166,40 @@ export const DDSInput = <TOption, IsMulti extends boolean>({
   <Input
     {...props}
     aria-invalid={ariaInvalid}
-    aria-describedby={ariaDescribedby}
+    aria-describedby={spaceSeparatedIdListGenerator([
+      ariaDescribedby,
+      getOverriddenValueId(props.selectProps),
+    ])}
   />
 );
+
+export function DDSValueContainer<TOption, IsMulti extends boolean>({
+  children,
+  ...props
+}: ValueContainerProps<TOption, IsMulti>) {
+  const overriddenValueId = getOverriddenValueId(props.selectProps);
+
+  // React-select bypasses the custom Input when searching is disabled.
+  const content = props.selectProps.isSearchable
+    ? children
+    : Children.map(children, child => {
+        if (
+          overriddenValueId &&
+          isValidElement<React.AriaAttributes & { role?: string }>(child) &&
+          child.props.role === 'combobox'
+        ) {
+          return cloneElement(child, {
+            'aria-describedby': spaceSeparatedIdListGenerator([
+              child.props['aria-describedby'],
+              overriddenValueId,
+            ]),
+          });
+        }
+        return child;
+      });
+
+  return <ValueContainer {...props}>{content}</ValueContainer>;
+}
 
 type DDSControlProps<TValue, IsMulti extends boolean> = ControlProps<
   TValue,

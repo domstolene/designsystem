@@ -3,10 +3,23 @@ import { userEvent } from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 
+import { LanguageProvider } from '../../i18n';
 import { portalRender } from '../../test.utils';
+import { ThemeProvider } from '../ThemeProvider';
 import { Select } from './Select';
 
 describe('<Select>', () => {
+  const getControlCss = (control: HTMLElement) => {
+    const className = Array.from(control.classList).find(c =>
+      c.startsWith('css-'),
+    );
+    const styles = Array.from(document.querySelectorAll('style'))
+      .map(style => style.textContent)
+      .join('');
+    const rule = styles.match(new RegExp(`\\.${className}\\{[^}]*\\}`));
+    return rule?.[0] ?? '';
+  };
+
   it('throws when used without ThemeProvider', () => {
     expect(() => render(<Select options={[]} />)).toThrow(
       'Select must be used within a ThemeProvider',
@@ -144,5 +157,83 @@ describe('<Select>', () => {
       screen.getByRole('button', { name: 'Velg alternativ 2' }),
     );
     expect(combobox).toHaveAccessibleDescription(option2.label);
+  });
+
+  it('keeps the value and shows warning background when hasOverriddenValue is true', () => {
+    const option = { label: 'alt', value: 'alt' };
+    portalRender(
+      <Select
+        options={[option]}
+        value={option}
+        data-testid="dropdown"
+        hasOverriddenValue
+      />,
+    );
+
+    expect(screen.getByText(option.label)).toBeVisible();
+    expect(getControlCss(screen.getByTestId('dropdown-control'))).toMatch(
+      /background-color:\s*var\(--dds-color-surface-warning-default\)/,
+    );
+  });
+
+  it('does not show warning background when hasOverriddenValue is not set', () => {
+    portalRender(<Select options={[]} data-testid="dropdown" />);
+
+    expect(getControlCss(screen.getByTestId('dropdown-control'))).not.toMatch(
+      /surface-warning-default/,
+    );
+  });
+
+  it.each([true, false])(
+    'updates the visible warning and accessible description without replacing the input (isSearchable=%s)',
+    isSearchable => {
+      const option = { label: 'Alternativ 1', value: 'one' };
+      const warning = 'Verdien er endret av systemet.';
+      const select = (hasOverriddenValue: boolean) => (
+        <Select
+          options={[option]}
+          value={option}
+          tip="Hjelpetekst"
+          isSearchable={isSearchable}
+          hasOverriddenValue={hasOverriddenValue}
+        />
+      );
+      const { rerender } = portalRender(select(false));
+      const combobox = screen.getByRole('combobox');
+      const originalDescription = combobox.getAttribute('aria-describedby');
+
+      expect(screen.queryByText(warning)).not.toBeInTheDocument();
+
+      rerender(<ThemeProvider>{select(true)}</ThemeProvider>);
+
+      expect(screen.getByText(warning)).toBeVisible();
+      expect(screen.getByRole('combobox')).toBe(combobox);
+      expect(combobox).toHaveAccessibleDescription(
+        isSearchable ? `${option.label} Hjelpetekst ${warning}` : warning,
+      );
+
+      rerender(<ThemeProvider>{select(false)}</ThemeProvider>);
+
+      expect(screen.queryByText(warning)).not.toBeInTheDocument();
+      expect(screen.getByRole('combobox')).toBe(combobox);
+      expect(combobox.getAttribute('aria-describedby')).toBe(
+        originalDescription,
+      );
+    },
+  );
+
+  it('uses the configured language for the overridden value warning', () => {
+    const option = { label: 'Option 1', value: 'one' };
+    const warning = 'The value was changed by the system.';
+    portalRender(
+      <LanguageProvider language="en">
+        <Select options={[option]} value={option} hasOverriddenValue />
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByText(warning)).toBeVisible();
+    expect(screen.getByRole('combobox')).toHaveAccessibleDescription(
+      `${option.label} ${warning}`,
+    );
   });
 });

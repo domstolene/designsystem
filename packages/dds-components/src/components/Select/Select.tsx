@@ -20,6 +20,7 @@ import {
   type SingleValueProps,
 } from 'react-select';
 
+import { LanguageContext } from '../../i18n';
 import { type WithRequiredIf } from '../../types';
 import {
   cn,
@@ -35,12 +36,13 @@ import {
   getInputWidth,
 } from '../helpers/Input';
 import inputStyles from '../helpers/Input/Input.module.css';
-import { renderInputMessage } from '../InputMessage';
+import { InputMessage, renderInputMessage } from '../InputMessage';
 import { Box } from '../layout';
 import { ThemeContext } from '../ThemeProvider';
 import { renderLabel } from '../Typography/Label/Label.utils';
 import styles from './Select.module.css';
 import { getCustomStyles, prefix } from './Select.styles';
+import { selectTexts } from './Select.texts';
 import {
   CustomOption,
   CustomSingleValue,
@@ -51,6 +53,7 @@ import {
   DDSMultiValueRemove,
   DDSNoOptionsMessage,
   DDSOption,
+  DDSValueContainer,
 } from './SelectComponents';
 
 export interface SelectOption<TValue = unknown> {
@@ -91,6 +94,8 @@ export type SelectProps<Option = unknown, IsMulti extends boolean = false> = {
   'data-testid'?: string;
   /**Ref til komponenten. */
   ref?: SelectForwardRefType<Option, IsMulti>;
+  /** Bruk `hasOverriddenValue` når systemet har endret verdien uten at brukeren har gjort noe. Bruk ikke denne prop ved reset. */
+  hasOverriddenValue?: boolean;
 } & CommonInputProps &
   InputIconProps &
   Pick<HTMLAttributes<HTMLInputElement>, 'aria-required'> &
@@ -131,9 +136,11 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
   instanceId,
   afterLabelContent,
   hideSelectedOptions,
+  hasOverriddenValue = false,
   ...rest
 }: SelectProps<Option, IsMulti>) {
   const themeContext = useContext(ThemeContext);
+  const language = useContext(LanguageContext)?.language ?? 'nb';
 
   if (!themeContext) {
     throw new Error('Select must be used within a ThemeProvider');
@@ -150,6 +157,9 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
 
   const tipId = derivativeIdGenerator(uniqueId, 'tip');
   const errorMessageId = derivativeIdGenerator(uniqueId, 'errorMessage');
+  const overriddenValueId = hasOverriddenValue
+    ? derivativeIdGenerator(uniqueId, 'overriddenValue')
+    : undefined;
 
   const inputWidth = getInputWidth(
     width,
@@ -250,7 +260,7 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
     Option,
     IsMulti,
     GroupBase<Option>
-  > = {
+  > & { overriddenValueId?: string } = {
     options,
     value,
     defaultValue,
@@ -266,7 +276,12 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
     menuPortalTarget: portalTarget,
     menuPlacement,
     classNamePrefix: prefix,
-    styles: getCustomStyles<Option>(componentSize, hasErrorMessage, readOnly),
+    styles: getCustomStyles<Option>(
+      componentSize,
+      hasErrorMessage,
+      readOnly,
+      hasOverriddenValue,
+    ),
     filterOption: (option, inputValue) => {
       const { label } = option;
       return searchFilter(label, inputValue) || inputValue === '';
@@ -275,6 +290,7 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
       Option: customOptionComponent,
       NoOptionsMessage: DDSNoOptionsMessage,
       Input: customInput,
+      ValueContainer: DDSValueContainer,
       SingleValue: customSingleValue,
       ClearIndicator: customClearIndicator,
       DropdownIndicator: customDropdownIndicator,
@@ -289,6 +305,7 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
         ? openMenuOnClick
         : undefined,
     ...rest,
+    overriddenValueId,
   };
 
   return (
@@ -313,6 +330,11 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
         afterLabelContent,
       })}
       <ReactSelect {...reactSelectProps} ref={ref} />
+      {overriddenValueId && (
+        <InputMessage messageType="tip" id={overriddenValueId}>
+          {selectTexts.overriddenValue[language]}
+        </InputMessage>
+      )}
       {renderInputMessage({ tip, tipId, errorMessage, errorMessageId })}
     </Box>
   );
