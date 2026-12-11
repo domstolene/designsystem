@@ -3,7 +3,7 @@ import { type ChangeEvent, useId, useState } from 'react';
 import { getBaseHTMLProps } from '../../types';
 import { combineHandlers } from '../../utils';
 import { Grid, VStack } from '../layout';
-import { Typography } from '../Typography';
+import { renderLabel } from '../Typography/Label/Label.utils';
 import { ToggleBarContext } from './ToggleBar.context';
 import { type ToggleBarProps, type ToggleBarValue } from './ToggleBar.types';
 
@@ -55,11 +55,7 @@ export const ToggleBar = <T extends string | number = string>(
         role="radiogroup"
         aria-labelledby={labelId ?? htmlProps?.['aria-labelledby']}
       >
-        {label && (
-          <Typography id={labelId} as="span" typographyType="label-medium">
-            {label}
-          </Typography>
-        )}
+        {renderLabel({ id: labelId, label, componentSize: size, asSpan: true })}
         <Grid
           defaultPageLayout={false}
           gridAutoFlow="column"

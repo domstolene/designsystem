@@ -7,9 +7,9 @@ import {
 import { convertBooleanishToBoolean } from '../../../types/Booleanish';
 import { cn, derivativeIdGenerator } from '../../../utils';
 import { renderInputMessage } from '../../InputMessage';
+import { renderLabel } from '../../Typography/Label/Label.utils';
 import { type SelectionControlGroupCommonProps } from '../common/SelectionControl.types';
 import styles from '../SelectionControl.module.css';
-import { renderGroupLabel } from '../SelectionControl.styles';
 import {
   CheckboxGroupContext,
   type CheckboxGroupContextProps,
@@ -73,11 +73,13 @@ export const CheckboxGroup = (props: CheckboxGroupProps) => {
         rest,
       )}
     >
-      {renderGroupLabel({
+      {renderLabel({
+        asSpan: true,
         label,
         id: uniqueGroupId,
         readOnly,
         showRequiredStyling,
+        componentSize: size,
       })}
       {renderInputMessage({ tip, tipId })}
       <CheckboxGroupContext value={{ ...contextProps }}>

@@ -104,6 +104,7 @@ export const InputStepper = ({
     <div className={className} style={style}>
       {renderLabel({
         label,
+        componentSize,
         htmlFor: uniqueId,
         readOnly: rest.readOnly,
         showRequiredStyling,

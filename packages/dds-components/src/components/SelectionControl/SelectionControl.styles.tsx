@@ -1,11 +1,7 @@
 import { type HTMLAttributes, type LabelHTMLAttributes } from 'react';
 
-import { RequiredMarker, cn } from '../../utils';
-import { Icon } from '../Icon';
-import { LockIcon } from '../Icon/icons';
+import { cn } from '../../utils';
 import { Box } from '../layout';
-import { Typography } from '../Typography';
-import labelStyles from '../Typography/Label/Label.module.css';
 import typographyStyles from '../Typography/typographyStyles.module.css';
 import { type SelectionControlSize } from './common/SelectionControl.types';
 import styles from './SelectionControl.module.css';
@@ -74,40 +70,4 @@ export const Label = ({
       {...rest}
     />
   );
-};
-
-interface SelectionControlGroupLabelProps {
-  id?: string;
-  showRequiredStyling?: boolean;
-  readOnly?: boolean;
-  label?: string;
-}
-
-export const renderGroupLabel = ({
-  id,
-  showRequiredStyling,
-  readOnly,
-  label,
-}: SelectionControlGroupLabelProps) => {
-  const hasLabel = !!label;
-  if (hasLabel)
-    return (
-      <Typography
-        as="span"
-        typographyType="label-medium"
-        id={id}
-        className={readOnly ? labelStyles['read-only'] : undefined}
-        withMargins
-      >
-        {readOnly && (
-          <Icon
-            icon={LockIcon}
-            className={labelStyles['read-only__icon']}
-            iconSize="4"
-          />
-        )}
-        {label} {showRequiredStyling && <RequiredMarker />}
-      </Typography>
-    );
-  else return null;
 };

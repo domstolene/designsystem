@@ -274,6 +274,7 @@ export const PhoneInput = ({
     <div className={cn(className, inputStyles.container)} style={style}>
       {renderLabel({
         label,
+        componentSize,
         htmlFor: phoneNumberId,
         showRequiredStyling,
         readOnly,

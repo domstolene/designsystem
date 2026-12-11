@@ -75,7 +75,7 @@ export const ProgressBar = ({
   const isIndeterminate = !hasValidValue && !hasErrorMessage;
   return (
     <Box width="100%" className={className} style={style}>
-      {renderLabel({ label, htmlFor: uniqueId })}
+      {renderLabel({ label, componentSize: size, htmlFor: uniqueId })}
       <progress
         id={uniqueId}
         className={utilStyles['visually-hidden']}

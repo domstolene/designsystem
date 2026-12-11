@@ -12,6 +12,8 @@
       width var(--dds-motion-surface),
       background-color var(--dds-motion-micro-state);
   }
+  border-start-start-radius: var(--dds-border-radius-surface);
+  border-end-start-radius: var(--dds-border-radius-surface);
 }
 
 .fill--done {
@@ -24,6 +26,13 @@
 
 .fill--indeterminate {
   animation: indeterminate 2s infinite linear;
+}
+
+.fill--done,
+.fill--error,
+.fill--indeterminate {
+  border-start-end-radius: var(--dds-border-radius-surface);
+  border-end-end-radius: var(--dds-border-radius-surface);
 }
 
 @keyframes indeterminate {

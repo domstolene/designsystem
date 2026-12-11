@@ -5,7 +5,7 @@ import {
   getBaseHTMLProps,
 } from '../../types';
 import { HStack, type ResponsiveProps } from '../layout';
-import { renderGroupLabel } from '../SelectionControl/SelectionControl.styles';
+import { renderLabel } from '../Typography/Label/Label.utils';
 
 export type ChipGroupProps = BaseComponentPropsWithChildren<
   HTMLDivElement,
@@ -47,7 +47,7 @@ export const ChipGroup = (props: ChipGroupProps) => {
       role="group"
       aria-labelledby={label ? uniqueLabelId : undefined}
     >
-      {renderGroupLabel({ label, id: uniqueLabelId })}
+      {renderLabel({ asSpan: true, label, id: uniqueLabelId })}
       <HStack {...layout}>{children}</HStack>
     </div>
   ) : (

@@ -21,6 +21,9 @@ export interface CommonInputProps {
 export const INPUT_SIZES = createSizes('xsmall', 'small', 'medium');
 export type InputSize = (typeof INPUT_SIZES)[number];
 
+export const EXTENDED_INPUT_SIZES = createSizes(...INPUT_SIZES, 'large');
+export type ExtendedInputSize = (typeof EXTENDED_INPUT_SIZES)[number];
+
 export type InputProps = CommonInputProps & {
   /**Størrelse på inputfeltet.
    * @default "medium"

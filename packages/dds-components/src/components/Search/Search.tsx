@@ -167,7 +167,7 @@ export const Search = ({
   );
   return (
     <div>
-      {renderLabel({ htmlFor: uniqueId, label })}
+      {renderLabel({ htmlFor: uniqueId, label, componentSize })}
       <div>
         {showSearchButton ? (
           <Grid

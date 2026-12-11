@@ -22,6 +22,7 @@ export const getElementType = (element: TypographyType): ElementType => {
     case 'heading-xxlarge':
       return 'h1';
     case 'label-medium':
+    case 'label-small':
       return 'label';
     case 'body-short-xsmall':
     case 'body-short-small':

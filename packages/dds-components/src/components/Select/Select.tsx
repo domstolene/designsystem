@@ -306,6 +306,7 @@ export function Select<Option = unknown, IsMulti extends boolean = false>({
     >
       {renderLabel({
         label,
+        componentSize,
         htmlFor: uniqueId,
         showRequiredStyling,
         readOnly,
