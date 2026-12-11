@@ -6,3 +6,4 @@ export * from './FooterSocialsList';
 export * from './FooterSocialsGroup';
 export * from './FooterListGroup';
 export * from './FooterLeft';
+export * from './FooterLogo.helpers';

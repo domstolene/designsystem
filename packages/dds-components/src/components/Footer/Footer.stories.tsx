@@ -1,6 +1,12 @@
 import preview from '#.storybook/preview';
 
-import { Grid, GridChild, Link, Paragraph } from '../..';
+import {
+  Grid,
+  GridChild,
+  Link,
+  Paragraph,
+  supremeLogoi18nVerticalOnDark,
+} from '../..';
 import { Icon } from '../Icon';
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from '../Icon/icons';
 import { VisuallyHidden } from '../VisuallyHidden';
@@ -288,6 +294,25 @@ export const Logo = meta.story({
   render: args => (
     <Footer {...args} className="story-padding">
       <FooterLogo />
+    </Footer>
+  ),
+});
+
+export const LogoSupreme = meta.story({
+  parameters: {
+    chromatic: { disableSnapshot: true },
+  },
+  decorators: [
+    Story => (
+      <>
+        <Story />
+        {exampleStyle}
+      </>
+    ),
+  ],
+  render: args => (
+    <Footer {...args} className="story-padding">
+      <FooterLogo logo={supremeLogoi18nVerticalOnDark} />
     </Footer>
   ),
 });

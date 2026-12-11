@@ -54,7 +54,19 @@ Følgende delkomponenter er tilgjengelige:
       <Controls of={FooterStories.Preview} />
     </TabPanel>
     <TabPanel>
-      `<FooterLogo>`. Viser default logo. Tar inn HTML `<img>` props, eller `children` for custom logo-element istedet.
+      `<FooterLogo>`. Støtter automatisk visning av riktig logo basert på språk via config i `logo` prop.
+
+      ### Konfigurasjoner
+
+      Vi tilbyr følgende ferdige konfigurasjoner:
+
+      - `courtsFooterLogoNb` - Norges domstoler Norsk bokmål, default logo.
+      - `courtsFooterLogoi18n` - Norges domstoler, støtter automatisk språkstyring.
+      - `supremeFooterLogoNb` - Norges Høyesterett Norsk bokmål.
+      - `supremeFooterLogoi18n` - Norges Høyesterett, støtter automatisk språkstyring.
+
+
+       Tar inn HTML `<img>` props, eller `children` for custom logo-element istedet.
 
       <Canvas of={FooterStories.Logo} />
       <ArgTypes of={FooterLogo} />

@@ -1,0 +1,115 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import {
+  Source,
+  ComponentLinkRow,
+} from '@norges-domstoler/storybook-components';
+
+import { Divider } from '../Divider';
+import * as LogoStories from './Logo.stories';
+import meta from './Logo.stories';
+
+<Meta of={meta} />
+
+# Logo
+
+<ComponentLinkRow
+  docsHref="p/61f477-logo"
+  figmaHref="4814-127786"
+  githubHref={{ folder: 'components', comp: 'Logo' }}
+  storybookHref={{ folder: 'components', comp: 'logo' }}
+/>
+
+Logo er en komponent som brukes til å vise logoer som brukes på tvers av domstolenes tjenester, med støtte for automatisk språkstyring og mørk/lys modus ved behov.
+
+<Canvas of={LogoStories.Preview} sourceState="shown" />
+<Controls of={LogoStories.Preview} />
+
+## Bruk
+
+### Logokonfigurasjoner
+
+Prop `logo` tar inn konfigurasjon bestående av selve logoen i svg, alt-tekst, standard dimensjoner og eventuelle varianter for språk og mørk/lys modus.
+For å sørge for tree-shakable bruk tilbyr vi ferdige konfigurasjoner som importerer relevante varianter av logoen.
+Disse kan være basert på:
+
+- **Språk**: Logoen automatisk tilpasser seg basert på valgt språk i DdsProvider (kan overstyres).
+- **Mørk/lys modus**: Logoen automatisk tilpasser seg basert på valgt tema i DdsProvider (kan overstyres).
+- **Riksvåpen**: med eller uten, config med mørk/lys modus viser variant uten i mørk modus.
+
+På denne måten importerer du kun det du trenger, samt slipper å styre med varianter manuelt.
+
+Det går an å bruke egendefinert konfigurasjon, men det anbefales ikke slik at logene er like på tvers av applikasjonene, samt for å sikre korrekt håndtering av språk og mørk/lys modus.
+
+Se utvalget av ferdige konfigurasjoner nedenfor.
+
+#### Norges domstoler
+
+Enkel logo:
+
+- `courtsLogoNbOnLight` - Norsk bokmål for lys bakgrunn.
+- `courtsLogoNbOnDark` - Norsk bokmål for mørk bakgrunn.
+- `courtsLogoNbCoatOnLight` - Norsk bokmål med riksvåpen for lys bakgrunn.
+
+Med støtte for mørk/lys modus:
+
+- `courtsLogoNbModes` - Norsk bokmål med lys og mørk modus.
+- `courtsLogoNbCoatModes` - Norsk bokmål med riksvåpen med lys og mørk modus.
+
+Med støtte for språk:
+
+- `courtsLogoi18nOnLight` - alle språk for lys bakgrunn.
+- `courtsLogoi18nOnDark` - alle språk for mørk bakgrunn.
+- `courtsLogoi18nCoatOnLight` - med riksvåpen i alle språk for lysbakgrunn.
+
+Med støtte for både for mørk/lys modus og språk:
+
+- `courtsLogoi18nModes` - alle språk, lys og mørk bakgrunn.
+- `courtsLogoi18nCoatModes` - med riksvåpen, alle språk, lys og mørk bakgrunn. **OBS!** Siden riksvåpenet ikke brukes på mørk bakgrunn vises versjonen uten istedet.
+
+#### Norges Høyesterett
+
+Enkel logo:
+
+- `supremeLogoNbCoatOnLight` - Norsk bokmål med riksvåpen for lys bakgrunn.
+- `supremeLogoNbHorisontalOnDark` - Norsk bokmål horisontal for mørk bakgrunn.
+- `supremeLogoNbVerticalOnDark` - Norsk bokmål vertikal for mørk bakgrunn.
+
+Med støtte for mørk/lys modus:
+
+- `supremeLogoNbCoatModes` - Norsk bokmål med riksvåpen med lys og mørk modus.
+
+Med støtte for språk:
+
+- `supremeLogoi18nVerticalOnDark` - alle språk vertikal for mørk bakgrunn.
+- `supremeLogoi18nHorisontalOnDark` - alle språk horisontal for mørk bakgrunn.
+- `supremeLogoi18nCoatOnLight` - med riksvåpen i alle språk for lysbakgrunn.
+
+Med støtte både for mørk/lys modus og språk:
+
+- `supremeLogoi18nCoatModes` - med riksvåpen, alle språk, lys og mørk bakgrunn. **OBS!** Siden riksvåpenet ikke brukes på mørk bakgrunn vises versjonen uten istedet.
+
+### Med Next.js Image
+
+Komponenten er polymorf og kan bruke Next.js sin `Image`-komponent ved å sette `as={Image}`.
+Det krever en `"use client"`-wrapper i filen der komponenten brukes.
+
+<Source code={`
+'use client';
+
+import Image from 'next/image';
+import {
+  Logo,
+  type LogoProps,
+  courtsLogoi18nModes,
+} from '@norges-domstoler/dds-components';
+
+export function AppLogo(
+  props: Omit<LogoProps<typeof Image>, 'as' | 'logo'>,
+) {
+  return <Logo as={Image} logo={courtsLogoi18nModes} {...props} />;
+}
+`} />
+
+## Retningslinjer
+
+Aldri bruk versjonen med riksvåpen på mørk bakgrunn. Våre [ferdige konfigurasjoner](#logokonfigurasjoner) håndterer dette ut av boksen; vi tilbyr automatisk bytting mellom mørk/lys modus til riktig variant.
