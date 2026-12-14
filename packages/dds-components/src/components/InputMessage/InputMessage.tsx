@@ -65,7 +65,7 @@ export const InputMessage = ({
     <Box {...commonProps}>
       <Typography
         {...tgCommonProps}
-        typographyType="body-short-xsmall"
+        typographyType="body-short-small"
         color="text-subtle"
       />
     </Box>
