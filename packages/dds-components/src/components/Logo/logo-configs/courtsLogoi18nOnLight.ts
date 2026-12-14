@@ -1,9 +1,19 @@
 import { type LogoDefI18n } from '../Logo.types';
-import enLight from '../svg/norges_domstoler_logo_en_on_light.svg';
-import nnLight from '../svg/norges_domstoler_logo_nn_on_light.svg';
-import seLight from '../svg/norges_domstoler_logo_se_on_light.svg';
 import { courtsLogoNbOnLight } from './courtsLogoNbOnLight';
 import { courtsMeta } from './meta';
+
+const enLight = new URL(
+  '../svg/norges_domstoler_logo_en_on_light.svg',
+  import.meta.url,
+).href;
+const nnLight = new URL(
+  '../svg/norges_domstoler_logo_nn_on_light.svg',
+  import.meta.url,
+).href;
+const seLight = new URL(
+  '../svg/norges_domstoler_logo_se_on_light.svg',
+  import.meta.url,
+).href;
 
 export const courtsLogoi18nOnLight = {
   variants: {

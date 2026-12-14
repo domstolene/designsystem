@@ -1,12 +1,31 @@
 import { type LogoDefI18n } from '../Logo.types';
-import enDark from '../svg/norges_domstoler_logo_en_on_dark.svg';
-import enLight from '../svg/norges_domstoler_logo_en_on_light.svg';
-import nnDark from '../svg/norges_domstoler_logo_nn_on_dark.svg';
-import nnLight from '../svg/norges_domstoler_logo_nn_on_light.svg';
-import seDark from '../svg/norges_domstoler_logo_se_on_dark.svg';
-import seLight from '../svg/norges_domstoler_logo_se_on_light.svg';
 import { courtsLogoNbModes } from './courtsLogoNbModes';
 import { courtsMeta } from './meta';
+
+const enDark = new URL(
+  '../svg/norges_domstoler_logo_en_on_dark.svg',
+  import.meta.url,
+).href;
+const enLight = new URL(
+  '../svg/norges_domstoler_logo_en_on_light.svg',
+  import.meta.url,
+).href;
+const nnDark = new URL(
+  '../svg/norges_domstoler_logo_nn_on_dark.svg',
+  import.meta.url,
+).href;
+const nnLight = new URL(
+  '../svg/norges_domstoler_logo_nn_on_light.svg',
+  import.meta.url,
+).href;
+const seDark = new URL(
+  '../svg/norges_domstoler_logo_se_on_dark.svg',
+  import.meta.url,
+).href;
+const seLight = new URL(
+  '../svg/norges_domstoler_logo_se_on_light.svg',
+  import.meta.url,
+).href;
 
 export const courtsLogoi18nModes = {
   variants: {

@@ -1,9 +1,19 @@
 import { type LogoDefI18n } from '../Logo.types';
-import enDark from '../svg/supreme/hoyesterett_logo_en_on_dark.svg';
-import nnDark from '../svg/supreme/hoyesterett_logo_nn_on_dark.svg';
-import seDark from '../svg/supreme/hoyesterett_logo_se_on_dark.svg';
 import { supremeMeta } from './meta';
 import { supremeLogoNbHorisontalOnDark } from './supremeLogoNbHorisontalOnDark';
+
+const enDark = new URL(
+  '../svg/supreme/hoyesterett_logo_en_on_dark.svg',
+  import.meta.url,
+).href;
+const nnDark = new URL(
+  '../svg/supreme/hoyesterett_logo_nn_on_dark.svg',
+  import.meta.url,
+).href;
+const seDark = new URL(
+  '../svg/supreme/hoyesterett_logo_se_on_dark.svg',
+  import.meta.url,
+).href;
 
 export const supremeLogoi18nHorisontalOnDark = {
   variants: {

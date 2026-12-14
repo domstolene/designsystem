@@ -7,6 +7,11 @@ export default defineConfig({
   banner: {
     js: '"use client";',
   },
+  inputOptions: {
+    experimental: {
+      resolveNewUrlToAsset: true,
+    },
+  },
   copy: [
     {
       from: 'src/styles/assets',
