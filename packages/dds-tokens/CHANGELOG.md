@@ -1,5 +1,16 @@
 # @norges-domstoler/dds-design-tokens
 
+## 11.1.0
+
+### Minor Changes
+
+- 6021faf: Ny design token: `dds-font-label-small`. Har samme størrelse som `dds-body-<x>-small`. Brukes til ledetekst i komponenter med størrelse small og under.
+
+### Patch Changes
+
+- f609860: Justerer på enkelte design tokens for border-radius i temaene `core-light` og `core-dark`.
+- 6021faf: Design token `dds-font-label-medium` har nå samme størrelse som `dds-font-body-<x>-medium`. Brukes til ledetekst i komponenter med størrelse medium og over.
+
 ## 11.0.0
 
 (2026-10-28)
