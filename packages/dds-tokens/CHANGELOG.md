@@ -2,6 +2,8 @@
 
 ## 11.1.0
 
+(2026-12-14)
+
 ### Minor Changes
 
 - 6021faf: Ny design token: `dds-font-label-small`. Har samme størrelse som `dds-body-<x>-small`. Brukes til ledetekst i komponenter med størrelse small og under.
