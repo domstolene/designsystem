@@ -107,9 +107,9 @@ export const Densities = meta.story({
   render: args => (
     <StoryVStack gap="x1.5">
       {DETAIL_LIST_DENSITIES.map(density => (
-        <VStack width="100%" gap="x0.25">
+        <VStack key={density} width="100%" gap="x0.25">
           <StoryLabel>{labelText(density)}</StoryLabel>
-          <DetailList {...args} key={density} density={density}>
+          <DetailList {...args} density={density}>
             {children}
           </DetailList>
         </VStack>
