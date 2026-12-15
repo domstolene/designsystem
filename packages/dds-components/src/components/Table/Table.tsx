@@ -1,14 +1,18 @@
 import { type ComponentPropsWithRef, type ReactNode, useRef } from 'react';
 
-import { type Breakpoint, type Size } from '../..';
+import { type Breakpoint, type ExtractStrict, type Size } from '../..';
+import type { Density } from '../../types/Density';
 import { cn } from '../../utils';
 import { scrollbar } from '../helpers/styling/utilStyles.module.css';
 import tgStyles from '../Typography/typographyStyles.module.css';
 import { CollapsibleTableContext } from './CollapsibleTable.context';
 import styles from './Table.module.css';
 
-export type TableSize = Extract<Size, 'small' | 'medium' | 'large'>;
-export type TableDensity = 'tight' | 'default' | 'loose';
+export type TableSize = ExtractStrict<Size, 'small' | 'medium' | 'large'>;
+export type TableDensity = ExtractStrict<
+  Density,
+  'tight' | 'default' | 'loose'
+>;
 
 export type TableAppearance = 'default' | 'subtle';
 

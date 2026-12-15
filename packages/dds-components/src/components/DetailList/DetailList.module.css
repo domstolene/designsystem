@@ -16,21 +16,21 @@
   }
 }
 
-.list--small {
+.list--tight {
   dt,
   dd {
     padding: var(--dds-spacing-x0-5);
   }
 }
 
-.list--medium {
+.list--default {
   dt,
   dd {
     padding: var(--dds-spacing-x0-75);
   }
 }
 
-.list--large {
+.list--loose {
   dt,
   dd {
     padding-block: var(--dds-spacing-x1-5);

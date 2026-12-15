@@ -3,6 +3,7 @@ import {
   createSizes,
   getBaseHTMLProps,
 } from '../../types';
+import { createDensities } from '../../types/Density';
 import { cn } from '../../utils';
 import { type Breakpoint } from '../layout';
 import tableStyles from '../Table/Table.module.css';
@@ -11,6 +12,11 @@ import { DetailListContext } from './DetailList.context';
 import styles from './DetailList.module.css';
 
 export const DETAIL_LIST_SIZES = createSizes('small', 'medium', 'large');
+export const DETAIL_LIST_DENSITIES = createDensities(
+  'tight',
+  'default',
+  'loose',
+);
 
 export type DetailListSize = (typeof DETAIL_LIST_SIZES)[number];
 
@@ -32,6 +38,11 @@ export type DetailListProps = BaseComponentPropsWithChildren<
      * @default true
      */
     striped?: boolean;
+    /**
+     * Tetthet i cellene.
+     * @default "default"
+     */
+    density?: (typeof DETAIL_LIST_DENSITIES)[number];
     /**Brekkpunkt for små skjermer; den gjør om rader til kolonner. */
     smallScreenBreakpoint?: Breakpoint;
   }
@@ -45,6 +56,7 @@ export const DetailList = ({
   withDividers = true,
   striped = true,
   size = 'medium',
+  density = 'default',
   smallScreenBreakpoint,
   ...rest
 }: DetailListProps) => (
@@ -57,7 +69,7 @@ export const DetailList = ({
           tgStyles[`body-short-${size}`],
           tableStyles.table,
           styles.list,
-          styles[`list--${size}`],
+          styles[`list--${density}`],
           withDividers && tableStyles['table--with-dividers'],
           striped && !smallScreenBreakpoint && tableStyles['table--striped'],
           striped && smallScreenBreakpoint && styles['list--striped-with-bp'],
