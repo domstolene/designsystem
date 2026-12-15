@@ -19,12 +19,13 @@ export const DETAIL_LIST_DENSITIES = createDensities(
 );
 
 export type DetailListSize = (typeof DETAIL_LIST_SIZES)[number];
+export type DetailListDensity = (typeof DETAIL_LIST_DENSITIES)[number];
 
 export type DetailListProps = BaseComponentPropsWithChildren<
   HTMLDListElement,
   {
     /**
-     * Størrelse på tabellen. Påvirker tetthet i cellene og font.
+     * Tekststørrelse.
      * @default "medium"
      */
     size?: DetailListSize;
@@ -42,7 +43,7 @@ export type DetailListProps = BaseComponentPropsWithChildren<
      * Tetthet i cellene.
      * @default "default"
      */
-    density?: (typeof DETAIL_LIST_DENSITIES)[number];
+    density?: DetailListDensity;
     /**Brekkpunkt for små skjermer; den gjør om rader til kolonner. */
     smallScreenBreakpoint?: Breakpoint;
   }
