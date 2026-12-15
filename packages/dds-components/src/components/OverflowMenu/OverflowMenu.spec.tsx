@@ -56,14 +56,21 @@ describe('<OverflowMenu>', () => {
       ),
     ).toThrow('OverflowMenu must be used within a DdsProvider');
   });
-  it('renders context menu item as link', () => {
+
+  it('renders context menu item as link', async () => {
     portalRender(<TestComponent link={link} />);
-    const aElement = screen.getByText(text);
+
+    await userEvent.click(screen.getByRole('button'));
+
+    const aElement = screen.getByRole('menuitem', { name: text });
     expect(aElement).toBeInTheDocument();
     expect(aElement).toHaveAttribute('href', href);
   });
-  it('renders static username', () => {
+  it('renders static username', async () => {
     portalRender(<TestComponent span={{ children: text }} />);
+
+    await userEvent.click(screen.getByRole('button'));
+
     const element = screen.getByText(text);
     expect(element).toBeInTheDocument();
   });
