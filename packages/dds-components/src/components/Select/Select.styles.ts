@@ -161,7 +161,7 @@ export const getCustomStyles = <TOption>(
     boxSizing: 'border-box',
     minWidth: 0,
     display: 'flex',
-    borderRadius: 'var(--dds-border-radius-surface)',
+    borderRadius: 'var(--dds-border-radius-tag)',
     backgroundColor: 'var(--dds-color-surface-medium)',
     ...((state.selectProps.isDisabled || isReadOnly) && {
       boxShadow: '0 0 0 1px var(--dds-color-border-subtle) inset',
