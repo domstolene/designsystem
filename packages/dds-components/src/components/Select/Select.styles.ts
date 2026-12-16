@@ -195,7 +195,7 @@ export const getCustomStyles = <TOption>(
           boxSizing: 'border-box',
           display: 'flex',
           alignItems: 'center',
-          borderEndEndRadius: 'var(--dds-border-radius-surface)',
+          borderEndEndRadius: 'var(--dds-border-radius-tag)',
           borderStartEndRadius: 'var(--dds-border-radius-surface)',
           '@media (prefers-reduced-motion: no-preference)': {
             transition:
