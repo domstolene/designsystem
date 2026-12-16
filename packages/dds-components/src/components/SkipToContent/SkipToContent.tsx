@@ -60,7 +60,7 @@ const texts = createTexts({
   skipToContent: {
     no: 'Hopp til hovedinnhold',
     nb: 'Hopp til hovedinnhold',
-    nn: 'Hopp til hovudinhald',
+    nn: 'Hopp til hovudinnhald',
     en: 'Skip to main content',
     se: 'Njuike váldosisdollui',
   },
