@@ -10,6 +10,13 @@ describe('<SkipToContent>', () => {
     const link = screen.getByRole('link');
     expect(link).toHaveAttribute('href', href);
   });
+
+  it('renders default text', () => {
+    render(<SkipToContent href="#" />);
+    const labelElement = screen.getByText('Hopp til hovedinnhold');
+    expect(labelElement).toBeInTheDocument();
+  });
+
   it('renders provided text', () => {
     const text = 'text';
     render(<SkipToContent href="#" text={text} />);
