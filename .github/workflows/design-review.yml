@@ -1,0 +1,201 @@
+name: Design review
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+  status:
+  check_run:
+    types: [completed]
+
+permissions:
+  contents: read
+  checks: read
+  statuses: read
+  pull-requests: write
+
+env:
+  DRY_RUN: 'true'
+
+jobs:
+  design-review:
+    name: Update design review comment
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'status' &&
+        github.event.context == 'UI Tests') ||
+      (github.event_name == 'check_run' &&
+        github.event.check_run.name == 'Cloudflare Pages' &&
+        github.event.check_run.app.slug == 'cloudflare-workers-and-pages')
+
+    concurrency:
+      group: design-review-${{ github.event.pull_request.head.sha || github.event.check_run.head_sha || github.event.sha }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Update design review comment
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const { payload } = context;
+
+            const sha =
+              payload.pull_request?.head.sha ??
+              payload.check_run?.head_sha ??
+              payload.sha;
+
+            const marker = '<!-- elsa-design-review -->';
+            const dryRun = process.env.DRY_RUN === 'true';
+
+            // Find open pull requests associated with the commit.
+            const pullRequests = payload.pull_request
+              ? [payload.pull_request]
+              : await github.paginate(
+                  github.rest.repos.listPullRequestsAssociatedWithCommit,
+                  { owner, repo, commit_sha: sha },
+                );
+
+            const prs = pullRequests.filter(pr =>
+              pr.state === 'open' &&
+              pr.base.ref === 'main' &&
+              pr.head.sha === sha &&
+              pr.user.type !== 'Bot'
+            );
+
+            if (!prs.length) return;
+
+            // Retrieve the latest Chromatic and Cloudflare results.
+            const [statuses, checks] = await Promise.all([
+              github.paginate(github.rest.repos.listCommitStatusesForRef, {
+                owner,
+                repo,
+                ref: sha,
+              }),
+              github.paginate(github.rest.checks.listForRef, {
+                owner,
+                repo,
+                ref: sha,
+                check_name: 'Cloudflare Pages',
+                filter: 'latest',
+              }),
+            ]);
+
+            const chromatic = statuses.find(
+              status => status.context === 'UI Tests',
+            );
+
+            const cloudflare = checks.find(
+              check => check.app?.slug === 'cloudflare-workers-and-pages',
+            );
+
+            // Only include Chromatic when visual changes are detected.
+            const hasVisualChanges =
+              /^[1-9]\d* changes?\b/i.test(chromatic?.description ?? '');
+
+            const chromaticUrl = hasVisualChanges &&
+              chromatic?.target_url?.startsWith('https://www.chromatic.com/build?')
+                ? chromatic.target_url
+                : undefined;
+
+            // Only include successful, deployment-specific previews.
+            const storybookUrl = cloudflare?.conclusion === 'success'
+              ? cloudflare.output.summary?.match(
+                  /https:\/\/[a-f0-9]+\.designsystem\.pages\.dev\b/,
+                )?.[0]
+              : undefined;
+
+            // Build the list of available review links.
+            const links = [];
+
+            if (chromaticUrl) {
+              links.push(`- [Chromatic](${chromaticUrl})`);
+            }
+
+            if (storybookUrl) {
+              links.push(`- [Storybook](${storybookUrl})`);
+            }
+
+            for (const pr of prs) {
+              const comments = await github.paginate(
+                github.rest.issues.listComments,
+                { owner, repo, issue_number: pr.number },
+              );
+
+              const existingComment = comments.find(comment =>
+                comment.user?.login === 'github-actions[bot]' &&
+                comment.body?.includes(marker)
+              );
+
+              // Avoid publishing results for an outdated commit.
+              const { data: currentPr } = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: pr.number,
+              });
+
+              if (currentPr.head.sha !== sha || currentPr.state !== 'open') {
+                continue;
+              }
+
+              const title = currentPr.title.replace(
+                /[\\`*_[\]<>]/g,
+                '\\$&',
+              );
+
+              const body = [
+                marker,
+                '### Design review',
+                '',
+                title,
+                '',
+                ...links,
+              ].join('\n');
+
+              // Preview the result without modifying the PR.
+              if (dryRun) {
+                core.info(`PR: #${pr.number}`);
+                core.info(`Commit: ${sha}`);
+                core.info(`Chromatic: ${chromatic?.description}`);
+                core.info(`Cloudflare: ${cloudflare?.conclusion}`);
+
+                await core.summary
+                  .addRaw(links.length ? body : 'No review links available.')
+                  .write();
+
+                continue;
+              }
+
+              // Remove outdated comments if no review links are available.
+              if (!links.length) {
+                if (existingComment) {
+                  await github.rest.issues.deleteComment({
+                    owner,
+                    repo,
+                    comment_id: existingComment.id,
+                  });
+                }
+
+                continue;
+              }
+
+              // Update the existing comment or create a new one.
+              if (existingComment) {
+                if (existingComment.body === body) continue;
+
+                await github.rest.issues.updateComment({
+                  owner,
+                  repo,
+                  comment_id: existingComment.id,
+                  body,
+                });
+              } else {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: pr.number,
+                  body,
+                });
+              }
+            }
