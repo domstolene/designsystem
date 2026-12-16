@@ -1,5 +1,6 @@
 import { type Property } from 'csstype';
 
+import { createTexts, useTranslation } from '../../i18n';
 import { type BaseComponentProps } from '../../types';
 import { cn } from '../../utils';
 import { Contrast } from '../layout';
@@ -10,7 +11,7 @@ export type SkipToContentProps = BaseComponentProps<
   HTMLAnchorElement,
   {
     /** Teksten som vises i lenka.
-     * @default "Til hovedinnhold"
+     * @default "Hopp til hovedinnhold"
      */
     text?: string;
     /**Spesifiserer hvor det skal hoppes til via `id`-attributtet til innholdet. */
@@ -23,7 +24,7 @@ export type SkipToContentProps = BaseComponentProps<
 >;
 
 export const SkipToContent = ({
-  text = 'Til hovedinnhold',
+  text,
   top = 0,
   id,
   className,
@@ -31,6 +32,9 @@ export const SkipToContent = ({
   style,
   ...rest
 }: SkipToContentProps) => {
+  const { t } = useTranslation();
+
+  const linkText = text ?? t(texts.skipToContent);
   return (
     <Contrast
       padding="x0.25"
@@ -44,10 +48,20 @@ export const SkipToContent = ({
       top={top}
     >
       <Link {...rest} {...htmlProps} id={id} typographyType="body-short-medium">
-        {text}
+        {linkText}
       </Link>
     </Contrast>
   );
 };
 
 SkipToContent.displayName = 'SkipToContent';
+
+const texts = createTexts({
+  skipToContent: {
+    no: 'Hopp til hovedinnhold',
+    nb: 'Hopp til hovedinnhold',
+    nn: 'Hopp til hovudinhald',
+    en: 'Skip to main content',
+    se: 'Njuike váldosisdollui',
+  },
+});
