@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { createTexts, useTranslation } from '../../i18n';
 import { getBaseHTMLProps } from '../../types';
-import { cn } from '../../utils';
+import { cn, optAttr } from '../../utils';
 import { Button } from '../Button';
 import { StylelessList } from '../helpers';
 import { focusable } from '../helpers/styling/focus.module.css';
@@ -160,9 +160,17 @@ export const InternalHeader = (props: InternalHeaderProps) => {
                   showBelow={smallScreenBreakpoint}
                   aria-label={t(texts.siteNavigation)}
                 >
-                  {navItems.map((item, i) => (
-                    <OverflowMenuLink {...item} key={`nav-${i}`} />
-                  ))}
+                  {navItems.map((item, i) => {
+                    return (
+                      <OverflowMenuLink
+                        {...item}
+                        aria-current={optAttr(
+                          item.href === currentPage && 'page',
+                        )}
+                        key={`nav-${i}`}
+                      />
+                    );
+                  })}
                 </ShowHide>
               )}
               {hasNavInContextMenu && hasContextMenuElements && (
