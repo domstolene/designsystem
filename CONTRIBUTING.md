@@ -498,7 +498,7 @@ Eksporter ikonet i `index.tsx`.
 
 ## Design-tokens
 
-Tokens ligger på GitHub som `.json`-filer i `packages/dds-tokens/dds/tokens`.
+Tokens ligger på GitHub som `.json`-filer i `packages/dds-design-tokens/dds/tokens`.
 
 ### Installasjon
 

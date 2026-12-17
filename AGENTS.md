@@ -16,7 +16,7 @@ pnpm build         # full build all packages (turbo)
 | Package                         | npm                                      | Build tool          | Notes                                                                                          |
 | ------------------------------- | ---------------------------------------- | ------------------- | ---------------------------------------------------------------------------------------------- |
 | `packages/dds-components`       | `@norges-domstoler/dds-components`       | tsdown              | React components. `prebuild` generates `dds-tokens.css`; `build` runs `tcm src` then `tsdown`. |
-| `packages/dds-tokens`           | `@norges-domstoler/dds-design-tokens`    | tsdown              | Design tokens. `generate:tokens` runs Style Dictionary (`build.js`). No `test`/`typecheck`.    |
+| `packages/dds-design-tokens`    | `@norges-domstoler/dds-design-tokens`    | tsdown              | Design tokens. `generate:tokens` runs Style Dictionary (`build.js`). No `test`/`typecheck`.    |
 | `packages/dds-formatting`       | `@norges-domstoler/dds-formatting`       | tsdown              | Text, number, and date/time formatting utils (no React).                                       |
 | `packages/storybook-components` | `@norges-domstoler/storybook-components` | none (src/index.ts) | **Private**. Storybook doc helper components. Has `typecheck` only (no `build`/`test`).        |
 | `packages/development-utils`    | `@norges-domstoler/development-utils`    | tsdown              | Dev utilities (`EnvironmentBannerProvider`). Runs `tcm src` before `tsdown`.                   |
@@ -46,7 +46,7 @@ pnpm build:storybook                           # pnpm build && storybook build
 pnpm chromatic                                 # Chromatic visual regression tests
 
 # Tokens & scaffolding
-pnpm generate:tokens                           # regenerate CSS/SCSS/JS in dds-tokens/generated-tokens/
+pnpm generate:tokens                           # regenerate CSS/SCSS/JS in dds-design-tokens/generated-tokens/
 pnpm generate:component-template <Name>        # scaffold component files + src/index.ts export
 
 # Release

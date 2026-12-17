@@ -28,7 +28,7 @@ jobs:
         with:
           filters: |
             tokens:
-              - packages/dds-tokens/dds/tokens/**/*.json
+              - packages/dds-design-tokens/dds/tokens/**/*.json
 
       - name: Install
         if: steps.filter.outputs.tokens == 'true'
@@ -45,7 +45,7 @@ jobs:
           author_name: AgataJedryszek-da
           author_email: agata.jedryszek@domstol.no
           message: 'Genererer stilvariabler i CSS, SCSS og JS basert på endringer i design tokens'
-          add: 'packages/dds-tokens/generated-tokens/'
+          add: 'packages/dds-design-tokens/generated-tokens/'
 
   build:
     name: Build
