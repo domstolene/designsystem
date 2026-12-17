@@ -2,6 +2,8 @@
 
 ## 25.5.0
 
+(2026-12-17)
+
 ### Minor Changes
 
 - e52cab4: Skriver om layout i `<OverflowMenuLink>`, `<OverflowMenuButton>` og `<OverflowMenuSpan>` fra Flex til CSS Grid. Kan påvirke layout.
