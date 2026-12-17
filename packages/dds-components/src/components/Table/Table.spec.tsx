@@ -485,6 +485,25 @@ describe('<Table>', () => {
       await userEvent.click(filterButton);
       expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
+
+    it('popover has an accessible name', async () => {
+      render(
+        <Table>
+          <Table.Head>
+            <Table.Row>
+              <Table.FilterCell />
+            </Table.Row>
+          </Table.Head>
+        </Table>,
+      );
+      const filterButton = screen.getByRole('button');
+      await userEvent.click(filterButton);
+
+      expect(screen.getByRole('dialog')).toHaveAccessibleName(
+        /filtreringsmeny/i,
+      );
+    });
+
     it('renders popover children', async () => {
       render(
         <Table>

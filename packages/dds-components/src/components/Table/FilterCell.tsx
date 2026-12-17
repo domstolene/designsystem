@@ -67,7 +67,9 @@ export const FilterCell = ({
               : undefined
           }
         ></Button>
-        <Popover {...popoverProps}>{popoverChildren}</Popover>
+        <Popover {...popoverProps} aria-label={t(texts.filterMenu)}>
+          {popoverChildren}
+        </Popover>
       </PopoverGroup>
       {SortIcon && <Icon icon={SortIcon} iconSize="inherit" />}
     </Cell>
