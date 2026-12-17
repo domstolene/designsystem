@@ -18,7 +18,7 @@ import { Tabs, Tab, TabList, TabPanel, TabPanels } from '../../Tabs';
   storybookHref={{ folder: 'layout-primitives', comp: 'bleed' }}
 />
 
-`<Bleed>` legger til negativ margin via props `marginBlock` og `marginInline`.
+`<Bleed>` legger til negativ margin via props `bleedMarginBlock` og `bleedMarginInline`.
 
 <Tabs>
   <TabList>
@@ -33,7 +33,7 @@ import { Tabs, Tab, TabList, TabPanel, TabPanels } from '../../Tabs';
     <TabPanel>
       <p>
         Elementet kan også få padding tilsvarende den negative marginen via
-        `reflektivePadding` prop. På denne måten vil innholdet beholde sin
+        `reflectivePadding` prop. På denne måten vil innholdet beholde sin
         initielle plassering.
       </p>
       <Canvas of={BleedStories.ReflectivePadding} />
