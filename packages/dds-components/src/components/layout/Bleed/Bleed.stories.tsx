@@ -42,8 +42,11 @@ export const Overview = meta.story({
     return (
       <StoryVStack>
         {ex({ bleedMarginInline: 'x1', ...args }, 'marginInline bleed')}
-        {ex({ bleedMarginBlock: 'x1 0', ...args }, 'marginInlineStart bleed')}
-        {ex({ bleedMarginBlock: '0 x1', ...args }, 'marginInlineEnd bleed')}
+        {ex({ bleedMarginInline: 'x1 0', ...args }, 'marginInlineStart bleed')}
+        {ex({ bleedMarginInline: '0 x1', ...args }, 'marginInlineEnd bleed')}
+        {ex({ bleedMarginBlock: 'x1', ...args }, 'marginBlock bleed')}
+        {ex({ bleedMarginBlock: 'x1 0', ...args }, 'marginBlockStart bleed')}
+        {ex({ bleedMarginBlock: '0 x1', ...args }, 'marginBlockEnd bleed')}
       </StoryVStack>
     );
   },
@@ -75,7 +78,7 @@ export const ReflectivePadding = meta.story({
         )}
         {ex(
           { bleedMarginBlock: '0 x1', reflectivePadding: true, ...args },
-          'marginInlineEnd bleed',
+          'marginBlockEnd bleed',
         )}
       </StoryVStack>
     );
