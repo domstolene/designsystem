@@ -1,5 +1,22 @@
 # @norges-domstoler/dds-components
 
+## 25.5.0
+
+### Minor Changes
+
+- e52cab4: Skriver om layout i `<OverflowMenuLink>`, `<OverflowMenuButton>` og `<OverflowMenuSpan>` fra Flex til CSS Grid. Kan påvirke layout.
+- e52cab4: Ny prop `subtitle` i `<OverflowMenuLink>`, `<OverflowMenuButton>` og `<OverflowMenuSpan>`. Den håndterer layout og styling for ekstra tekst som plasseres under hovedteksten.
+
+### Patch Changes
+
+- f6a37ee: Endrer typografi fra `dds-body-short-xsmall` til `dds-body-short-small` i følgende elementer (kan påvirke layout):
+
+  - `<InputMessage messageType="tip">`, samt hjelpetekst i alle inputelementer.
+  - Tegnteller i `<TextInput>` og `<TextArea>`.
+
+- 7cf01be: Fikser bug der `border-radius` for det valgte elementet i `<ToggleBar>` var alltid satt til `dds-border-radius-button` for alle hjørner.
+- 13b4641: Fikser bug der control-elementet i `<Select>` og `<MultiSelect>` fikk feil høyde hvis konsumenten ikke setter `box-sizing: border-box` globalt.
+
 ## 25.4.0
 
 (2026-12-14)
