@@ -82,13 +82,13 @@ const texts = createTexts({
     no: 'Åpne filtreringsmeny',
     nn: 'Opne filtreringsmeny',
     en: 'Open filter menu',
-    se: '-',
+    se: 'Rába sillenfálu',
   },
   filterMenu: {
     nb: 'Filtreringsmeny',
     no: 'Filtreringsmeny',
     nn: 'Filtreringsmeny',
     en: 'Filter menu',
-    se: '-',
+    se: 'Sillenfállu',
   },
 });
