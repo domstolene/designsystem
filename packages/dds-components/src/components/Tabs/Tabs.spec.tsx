@@ -85,7 +85,31 @@ describe('<Tabs>', () => {
     expect(screen.getByText(text)).toBeInTheDocument();
   });
 
-  it('open panel is visible and closed panels invisible onChange', async () => {
+  it('selected panel is visible and other panels invisible', async () => {
+    const panelText1 = 'panelText1';
+    const panelText2 = 'panelText2';
+    render(
+      <Tabs>
+        <TabList>
+          <Tab />
+          <Tab />
+        </TabList>
+        <TabPanels>
+          <TabPanel>{panelText1}</TabPanel>
+          <TabPanel>{panelText2}</TabPanel>
+        </TabPanels>
+      </Tabs>,
+    );
+
+    const [panel1, panel2] = screen.getAllByRole('tabpanel', { hidden: true });
+
+    expect(panel1).toBeVisible();
+    expect(panel1).toHaveTextContent(panelText1);
+    expect(panel2).not.toBeVisible();
+    expect(panel2).toHaveTextContent(panelText2);
+  });
+
+  it('opens and closes panels via onChange', async () => {
     const panelText1 = 'panelText1';
     const panelText2 = 'panelText2';
     render(
@@ -102,20 +126,14 @@ describe('<Tabs>', () => {
     );
 
     const [, tab2] = screen.getAllByRole('tab');
-    const tabPanel1 = screen.getByText(panelText1);
-    const tabPanel2 = screen.getByText(panelText2);
-
-    expect(tabPanel1).toBeInTheDocument();
-    expect(tabPanel1).toBeVisible();
-    expect(tabPanel2).not.toBeVisible();
-    expect(tabPanel1).toHaveAttribute('aria-expanded', 'true');
-    expect(tabPanel2).toHaveAttribute('aria-expanded', 'false');
-
     await userEvent.click(tab2);
-    expect(tabPanel1).not.toBeVisible();
-    expect(tabPanel2).toBeVisible();
-    expect(tabPanel1).toHaveAttribute('aria-expanded', 'false');
-    expect(tabPanel2).toHaveAttribute('aria-expanded', 'true');
+
+    const [panel1, panel2] = screen.getAllByRole('tabpanel', { hidden: true });
+
+    expect(panel1).not.toBeVisible();
+    expect(panel1).toHaveTextContent(panelText1);
+    expect(panel2).toBeVisible();
+    expect(panel2).toHaveTextContent(panelText2);
   });
 
   it('first tab has aria-selected on render', () => {

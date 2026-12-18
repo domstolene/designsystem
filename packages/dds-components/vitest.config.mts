@@ -20,6 +20,9 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
+    css: {
+      include: /\.module\.css$/,
+    },
     coverage: {
       provider: 'v8',
       reportOnFailure: true,

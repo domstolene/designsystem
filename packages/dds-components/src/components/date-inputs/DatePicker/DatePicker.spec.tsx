@@ -1,6 +1,7 @@
 import { CalendarDate } from '@internationalized/date';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { within } from 'storybook/test';
 import { describe, expect, it, vi } from 'vitest';
 
 import { portalRender } from '../../../test.utils';
@@ -25,6 +26,14 @@ describe('<DatePicker>', () => {
     expect(button).toHaveAttribute('aria-haspopup', 'dialog');
   });
 
+  it('does not render month grid initially', async () => {
+    portalRender(
+      <DatePicker label="Label" defaultValue={new CalendarDate(2024, 3, 15)} />,
+    );
+
+    expect(screen.queryByRole('grid')).not.toBeInTheDocument();
+  });
+
   it('opens the calendar and renders the month grid', async () => {
     const user = userEvent.setup();
 
@@ -32,22 +41,40 @@ describe('<DatePicker>', () => {
       <DatePicker label="Label" defaultValue={new CalendarDate(2024, 3, 15)} />,
     );
 
-    await user.click(screen.getByRole('button'));
+    await user.click(screen.getByRole('button', { name: /calendar/i }));
 
-    const buttons = screen.getAllByRole('button');
+    const { getByRole, getAllByRole } = within(screen.getByRole('dialog'));
 
-    expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
-    expect(
-      screen.getByRole('grid', { name: /mars 2024/i }),
-    ).toBeInTheDocument();
-    expect(screen.getAllByRole('row').length).toBeGreaterThan(3);
-    expect(screen.getByText(/Ukenummer/i)).toBeInTheDocument();
-    // kalender-knapp + 2 måned-knapper + 31 dagceller
-    expect(buttons.length).toBe(34);
-    expect(buttons[1]).toHaveAccessibleName('Forrige måned');
-    expect(buttons[2]).toHaveAccessibleName('Neste måned');
-    expect(screen.getAllByRole('cell').length).toBeGreaterThan(3);
-    expect(screen.getAllByRole('gridcell').length).toBeGreaterThan(30);
+    expect(getByRole('heading', { level: 2 })).toBeInTheDocument();
+    expect(getByRole('grid', { name: /mars 2024/i })).toBeInTheDocument();
+    expect(getAllByRole('row').length).toBe(6);
+
+    const columnHeaderNames = [
+      /Ukenummer/i,
+      /Mandag/i,
+      /Tirsdag/i,
+      /Onsdag/i,
+      /Torsdag/i,
+      /Fredag/i,
+      /Lørdag/i,
+      /Søndag/i,
+    ];
+
+    expect(getAllByRole('columnheader').length).toBe(columnHeaderNames.length);
+
+    columnHeaderNames.forEach(name => {
+      expect(getByRole('columnheader', { name })).toBeInTheDocument();
+    });
+
+    const buttons = getAllByRole('button');
+    //  2 måned-knapper + 31 dagceller
+    expect(buttons.length).toBe(33);
+    expect(getByRole('button', { name: /forrige måned/i })).toBeInTheDocument();
+    expect(getByRole('button', { name: /neste måned/i })).toBeInTheDocument();
+    // ukenumre
+    expect(getAllByRole('cell').length).toBe(5);
+    // dager
+    expect(getAllByRole('gridcell').length).toBeGreaterThan(30);
   });
 
   it('closes the calendar on Shift+Tab from previous month button', async () => {
@@ -264,31 +291,33 @@ describe('<DatePicker>', () => {
     expect(screen.getByText(tip)).toBeInTheDocument();
   });
 
-  it('clear button is not rendered if no value', () => {
-    portalRender(<DatePicker label="Label" clearable />);
+  describe('clear button', () => {
+    it('does not render if no value', () => {
+      portalRender(<DatePicker label="Label" clearable />);
 
-    const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
-    expect(clearButton).not.toBeInTheDocument();
-  });
-  it('clear button is rendered if there is value', () => {
-    portalRender(
-      <DatePicker
-        label="Label"
-        clearable
-        value={new CalendarDate(2023, 8, 28)}
-      />,
-    );
+      const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
+      expect(clearButton).not.toBeInTheDocument();
+    });
+    it('renders if there is value', () => {
+      portalRender(
+        <DatePicker
+          label="Label"
+          clearable
+          value={new CalendarDate(2023, 8, 28)}
+        />,
+      );
 
-    const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
-    expect(clearButton).toBeInTheDocument();
-  });
-  it('clear button is not rendered if there is value and not clearable', () => {
-    portalRender(
-      <DatePicker label="Label" value={new CalendarDate(2023, 8, 28)} />,
-    );
+      const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
+      expect(clearButton).toBeInTheDocument();
+    });
+    it('does not render if there is value and not clearable', () => {
+      portalRender(
+        <DatePicker label="Label" value={new CalendarDate(2023, 8, 28)} />,
+      );
 
-    const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
-    expect(clearButton).not.toBeInTheDocument();
+      const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
+      expect(clearButton).not.toBeInTheDocument();
+    });
   });
 
   describe('keyboard handling for unavailable dates', () => {
@@ -374,6 +403,94 @@ describe('<DatePicker>', () => {
       fireEvent.keyDown(grid, { key: 'Enter' });
 
       expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument();
+    });
+  });
+
+  describe('with smallScreenBreakpoint', () => {
+    const originalCheckVisibility = HTMLElement.prototype.checkVisibility;
+    beforeAll(() => {
+      HTMLElement.prototype.checkVisibility = vi.fn(() => true);
+    });
+
+    afterAll(() => {
+      HTMLElement.prototype.checkVisibility = originalCheckVisibility;
+    });
+
+    it('does not render dialog initially', () => {
+      portalRender(<DatePicker label="Label" smallScreenBreakpoint="xl" />);
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+    it('renders dialog', async () => {
+      const user = userEvent.setup();
+
+      portalRender(<DatePicker label="Label" smallScreenBreakpoint="xl" />);
+      await user.click(screen.getByRole('button', { name: /calendar/i }));
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+    });
+
+    it('renders calendar grid', async () => {
+      const user = userEvent.setup();
+
+      portalRender(
+        <DatePicker
+          label="Label"
+          smallScreenBreakpoint="xl"
+          defaultValue={new CalendarDate(2024, 3, 15)}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: /calendar/i }));
+
+      const { getByRole, getAllByRole } = within(screen.getByRole('dialog'));
+
+      expect(getByRole('heading', { level: 2 })).toBeInTheDocument();
+      expect(getByRole('grid', { name: /mars 2024/i })).toBeInTheDocument();
+      expect(getAllByRole('row').length).toBe(6);
+
+      const columnHeaderNames = [
+        /Ukenummer/i,
+        /Mandag/i,
+        /Tirsdag/i,
+        /Onsdag/i,
+        /Torsdag/i,
+        /Fredag/i,
+        /Lørdag/i,
+        /Søndag/i,
+      ];
+
+      expect(getAllByRole('columnheader').length).toBe(
+        columnHeaderNames.length,
+      );
+
+      columnHeaderNames.forEach(name => {
+        expect(getByRole('columnheader', { name })).toBeInTheDocument();
+      });
+
+      const buttons = getAllByRole('button');
+      //  2 måned-knapper + 31 dagceller + lukkeknapp
+      expect(buttons.length).toBe(34);
+      expect(
+        getByRole('button', { name: /forrige måned/i }),
+      ).toBeInTheDocument();
+      expect(getByRole('button', { name: /neste måned/i })).toBeInTheDocument();
+      expect(getByRole('button', { name: /lukk/i })).toBeInTheDocument();
+      // ukenumre
+      expect(getAllByRole('cell').length).toBe(5);
+      // dager
+      expect(getAllByRole('gridcell').length).toBeGreaterThan(30);
+    });
+
+    it('closes the dialog on close button click', async () => {
+      const user = userEvent.setup();
+
+      portalRender(<DatePicker label="Label" smallScreenBreakpoint="xl" />);
+
+      await user.click(screen.getByRole('button', { name: /calendar/i }));
+
+      const { getByRole } = within(screen.getByRole('dialog'));
+
+      await user.click(getByRole('button', { name: /lukk/i }));
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
   });
 });

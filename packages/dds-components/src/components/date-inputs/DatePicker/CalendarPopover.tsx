@@ -7,6 +7,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useId,
   useRef,
 } from 'react';
 import { createPortal } from 'react-dom';
@@ -56,6 +57,10 @@ export const CalendarPopoverContext =
     showWeekNumbers: true,
     closeOtherCalendars: () => null,
   });
+
+export const CalendarTitleIdContext = createContext<string | undefined>(
+  undefined,
+);
 
 interface CalendarPopoverProps extends Omit<
   CalendarPopoverContextValue,
@@ -127,6 +132,8 @@ export const CalendarPopoverContent = ({
 }: CalendarPopoverContentProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  const popoverTitleId = `datepicker-popover-title-${useId()}`;
+  const modalTitleId = `datepicker-modal-title-${useId()}`;
   const { refs, styles: floatingStyles } = useFloatPosition(null, {
     placement: 'bottom-start',
   });
@@ -191,6 +198,9 @@ export const CalendarPopoverContent = ({
             <Backdrop zIndex="modal" isMounted={isMounted}>
               <Paper
                 ref={modalRef}
+                role="dialog"
+                aria-modal
+                aria-labelledby={modalTitleId}
                 className={cn(styles.popover, className)}
                 {...paperStyleProps}
               >
@@ -205,7 +215,9 @@ export const CalendarPopoverContent = ({
                     htmlProps={{ onKeyDown: closeOnKeyboardBlurBack }}
                   />
                 </Box>
-                {children}
+                <CalendarTitleIdContext value={modalTitleId}>
+                  {children}
+                </CalendarTitleIdContext>
               </Paper>
             </Backdrop>
           </ShowHide>,
@@ -213,13 +225,17 @@ export const CalendarPopoverContent = ({
         )}
       <Paper
         ref={combinedRef}
+        role="dialog"
+        aria-labelledby={popoverTitleId}
         hideBelow={hasBreakpoint ? smallScreenBreakpoint : undefined}
         className={cn(styles.popover, className)}
         style={floatingStyles.floating}
         {...paperStyleProps}
         zIndex="popover"
       >
-        {children}
+        <CalendarTitleIdContext value={popoverTitleId}>
+          {children}
+        </CalendarTitleIdContext>
       </Paper>
     </>
   );

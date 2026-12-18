@@ -27,19 +27,29 @@ describe('<SplitButton>', () => {
     );
     const buttons = screen.getAllByRole('button');
     expect(buttons).toHaveLength(2);
+    expect(buttons[0]).toHaveAccessibleName(primaryText);
+    expect(buttons[1]).toHaveAccessibleName(/flere handlinger/i);
   });
+
+  it('does not show OverflowMenu initially', async () => {
+    portalRender(
+      <SplitButton primaryAction={primary} secondaryActions={item} />,
+    );
+    expect(screen.getByRole('menu', { hidden: true })).not.toBeVisible();
+  });
+
   it('shows OverflowMenu on menu button click', async () => {
     portalRender(
       <SplitButton primaryAction={primary} secondaryActions={item} />,
     );
     const menu = screen.queryByRole('menu');
     expect(menu).not.toBeInTheDocument();
-    const menuButton = screen.getByLabelText('Flere handlinger');
+    const menuButton = screen.getByLabelText(/flere handlinger/i);
 
     await userEvent.click(menuButton!);
 
     const menuOpened = screen.getByRole('menu');
-    expect(menuOpened).toHaveAttribute('aria-hidden', 'false');
+    expect(menuOpened).toBeInTheDocument();
   });
 
   it('calls onclick event from primary action button', async () => {
@@ -76,7 +86,7 @@ describe('<SplitButton>', () => {
     portalRender(
       <SplitButton secondaryActions={item} primaryAction={primary} />,
     );
-    const menuButton = screen.getByLabelText('Flere handlinger');
+    const menuButton = screen.getByLabelText(/flere handlinger/i);
     fireEvent.click(menuButton!);
     const menuOpened = screen.getByRole('menu');
     expect(menuOpened).toHaveAttribute('aria-hidden', 'false');

@@ -193,7 +193,7 @@ describe('<FileUploader>', () => {
       render(<FileUploaderTest readOnly />);
       const fileInput = screen.getByTestId('file-uploader-input');
       expect(fileInput).toHaveAccessibleDescription(
-        /Opplastede filerIngen filer./i,
+        /Opplastede filer Ingen filer./i,
       );
     });
 

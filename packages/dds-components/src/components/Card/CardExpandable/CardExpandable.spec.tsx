@@ -29,7 +29,9 @@ describe('<CardExpandable>', () => {
         </CardExpandable>,
       );
       expect(screen.getByRole('button')).toBeInTheDocument();
-      expect(screen.queryByRole('region')).not.toBeInTheDocument();
+      expect(
+        screen.queryByRole('region', { hidden: true }),
+      ).toBeInTheDocument();
     });
 
     it('is not expanded', () => {
@@ -127,10 +129,7 @@ describe('<CardExpandable>', () => {
       await user.click(button);
 
       expect(button).toHaveAttribute('aria-expanded', 'true');
-      expect(screen.getByRole('region')).toHaveAttribute(
-        'aria-hidden',
-        'false',
-      );
+      expect(screen.getByRole('region')).toBeVisible();
     });
 
     it('calls onChange with updated expanded state', async () => {

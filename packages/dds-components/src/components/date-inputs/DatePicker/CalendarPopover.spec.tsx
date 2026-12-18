@@ -149,7 +149,7 @@ describe('<CalendarPopover>', () => {
           closeOtherCalendars={vi.fn()}
         >
           <CalendarPopoverAnchor>{mockAnchorChild}</CalendarPopoverAnchor>
-          <CalendarPopoverContent smallScreenBreakpoint="sm">
+          <CalendarPopoverContent smallScreenBreakpoint="xl">
             Popover content
           </CalendarPopoverContent>
         </CalendarPopover>,
@@ -172,7 +172,7 @@ describe('<CalendarPopover>', () => {
           closeOtherCalendars={vi.fn()}
         >
           <CalendarPopoverAnchor>{mockAnchorChild}</CalendarPopoverAnchor>
-          <CalendarPopoverContent smallScreenBreakpoint="sm">
+          <CalendarPopoverContent smallScreenBreakpoint="xl">
             Popover content
           </CalendarPopoverContent>
         </CalendarPopover>,
@@ -199,7 +199,7 @@ describe('<CalendarPopover>', () => {
             closeOtherCalendars={vi.fn()}
           >
             <CalendarPopoverAnchor>{mockAnchorChild}</CalendarPopoverAnchor>
-            <CalendarPopoverContent smallScreenBreakpoint="sm">
+            <CalendarPopoverContent smallScreenBreakpoint="xl">
               Popover content
             </CalendarPopoverContent>
           </CalendarPopover>,
@@ -214,7 +214,7 @@ describe('<CalendarPopover>', () => {
               closeOtherCalendars={vi.fn()}
             >
               <CalendarPopoverAnchor>{mockAnchorChild}</CalendarPopoverAnchor>
-              <CalendarPopoverContent smallScreenBreakpoint="sm">
+              <CalendarPopoverContent smallScreenBreakpoint="xl">
                 Popover content
               </CalendarPopoverContent>
             </CalendarPopover>

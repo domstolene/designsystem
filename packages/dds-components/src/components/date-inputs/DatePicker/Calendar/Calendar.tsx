@@ -20,7 +20,10 @@ import { ArrowLeftIcon, ArrowRightIcon } from '../../../Icon/icons';
 import { HStack, VStack } from '../../../layout';
 import { Heading } from '../../../Typography';
 import styles from '../../common/DateInput.module.css';
-import { CalendarPopoverContext } from '../CalendarPopover';
+import {
+  CalendarPopoverContext,
+  CalendarTitleIdContext,
+} from '../CalendarPopover';
 import { CalendarGrid } from './CalendarGrid';
 
 function createCalendar(identifier: string) {
@@ -55,6 +58,7 @@ export function Calendar<T extends DateValue>(props: CalendarProps<T>) {
   const isNextDisabled =
     !!props.maxValue && state.visibleRange.end.compare(props.maxValue) >= 0;
   const { onClose, closeButtonRef } = useContext(CalendarPopoverContext);
+  const titleId = useContext(CalendarTitleIdContext);
 
   const closeOnKeyboardBlurBack: KeyboardEventHandler<HTMLButtonElement> = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -89,6 +93,7 @@ export function Calendar<T extends DateValue>(props: CalendarProps<T>) {
         />
         <Heading
           level={2}
+          id={titleId}
           typographyType="heading-xsmall"
           className={styles.calendar__header__month}
         >

@@ -15,7 +15,7 @@ const collapsingCellContent = 'content 2';
 const collapsingColumnHeaderText = 'Utvid';
 
 const cTable = (
-  <Table collapseBelow="sm">
+  <Table collapseBelow="xl">
     <Table.Head>
       <Table.Row>
         <Table.Cell>{definingContent}</Table.Cell>

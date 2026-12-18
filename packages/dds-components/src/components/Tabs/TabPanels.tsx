@@ -29,7 +29,6 @@ export const TabPanels = ({ children, ref, ...rest }: TabPanelsProps) => {
         active,
         htmlProps: {
           'aria-labelledby': `${tabsId}-tab-${index}`,
-          'aria-expanded': active,
         },
       })
     );

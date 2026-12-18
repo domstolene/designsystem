@@ -8,7 +8,9 @@ const page1 = 'Side 1';
 const page2 = 'Side 2';
 const page3 = 'Side 3';
 const page4 = 'Side 4';
-
+const href1 = '#1';
+const href2 = '#2';
+const href3 = '#3';
 const TestComponent = () => {
   return (
     <Breadcrumbs>
@@ -22,7 +24,7 @@ const TestComponent = () => {
 
 const TestComponentSmallScreen = () => {
   return (
-    <Breadcrumbs smallScreenBreakpoint="sm">
+    <Breadcrumbs smallScreenBreakpoint="xl">
       <Breadcrumb>{page1}</Breadcrumb>
       <Breadcrumb>{page2}</Breadcrumb>
       <Breadcrumb>{page3}</Breadcrumb>
@@ -31,22 +33,62 @@ const TestComponentSmallScreen = () => {
   );
 };
 
+const BreadcrumbsLinks = () => {
+  return (
+    <Breadcrumbs>
+      <Breadcrumb href={href1}>{page1}</Breadcrumb>
+      <Breadcrumb href={href2}>{page2}</Breadcrumb>
+      <Breadcrumb href={href3}>{page3}</Breadcrumb>
+      <Breadcrumb>{page4}</Breadcrumb>
+    </Breadcrumbs>
+  );
+};
+
+const BreadcrumbsSmallScreenLinks = () => {
+  return (
+    <Breadcrumbs smallScreenBreakpoint="xl">
+      <Breadcrumb href={href1}>{page1}</Breadcrumb>
+      <Breadcrumb href={href2}>{page2}</Breadcrumb>
+      <Breadcrumb href={href3}>{page3}</Breadcrumb>
+      <Breadcrumb>{page4}</Breadcrumb>
+    </Breadcrumbs>
+  );
+};
+
 describe('<Breadcrumbs>', () => {
-  it('has nav with accessible name', () => {
+  it('renders nav with accessible name', () => {
     render(<Breadcrumbs />);
     const breadcrumbs = screen.getByRole('navigation');
     expect(breadcrumbs).toHaveAccessibleName('Brødsmulesti');
   });
+
+  it('renders list', () => {
+    render(<Breadcrumbs />);
+    const list = screen.getByRole('list');
+    expect(list).toBeInTheDocument();
+  });
+
   it('renders 4 breadcrumbs', () => {
     render(<TestComponent />);
     const breadcrumbItems = screen.getAllByRole('listitem');
-    expect(breadcrumbItems[0].textContent).toBe(page1);
     expect(breadcrumbItems).toHaveLength(4);
-    expect(breadcrumbItems[1].textContent).toBe(page2);
-    expect(breadcrumbItems[2].textContent).toBe(page3);
-    expect(breadcrumbItems[3].textContent).toBe(page4);
+
+    expect(breadcrumbItems[0]).toHaveTextContent(page1);
+    expect(breadcrumbItems[1]).toHaveTextContent(page2);
+    expect(breadcrumbItems[2]).toHaveTextContent(page3);
+    expect(breadcrumbItems[3]).toHaveTextContent(page4);
   });
-  describe('Breadcrumbs with small screen variant', () => {
+
+  it('renders 3 links', () => {
+    render(<BreadcrumbsLinks />);
+    const links = screen.getAllByRole('link');
+    expect(links).toHaveLength(3);
+    expect(links[0]).toHaveTextContent(page1);
+    expect(links[1]).toHaveTextContent(page2);
+    expect(links[2]).toHaveTextContent(page3);
+  });
+
+  describe('with smallScreenBreakpoint', () => {
     it('renders button for truncated children', () => {
       render(<TestComponentSmallScreen />);
       const button = screen.getByRole('button');
@@ -65,14 +107,16 @@ describe('<Breadcrumbs>', () => {
       expect(menuOpened).toBeInTheDocument();
       expect(button).toHaveAttribute('aria-expanded', 'true');
     });
-    it('renders 2 lists', () => {
-      render(<TestComponentSmallScreen />);
 
-      const breadcrumbItems = screen.getAllByRole('list');
-      expect(breadcrumbItems).toHaveLength(2);
-    });
     it('renders 4 breadcrumbs in large screen list', () => {
-      render(<TestComponentSmallScreen />);
+      render(
+        <Breadcrumbs smallScreenBreakpoint="sm">
+          <Breadcrumb>{page1}</Breadcrumb>
+          <Breadcrumb>{page2}</Breadcrumb>
+          <Breadcrumb>{page3}</Breadcrumb>
+          <Breadcrumb>{page4}</Breadcrumb>
+        </Breadcrumbs>,
+      );
 
       const list = screen.getAllByRole('list')[0];
 
@@ -81,51 +125,45 @@ describe('<Breadcrumbs>', () => {
 
       expect(items).toHaveLength(4);
     });
-    it('renders 3 breadcrumbs in small screen list', () => {
+
+    it('renders 3 breadcrumbs', () => {
       render(<TestComponentSmallScreen />);
 
-      const list = screen.getAllByRole('list')[1];
+      const list = screen.getByRole('list');
 
       const { getAllByRole } = within(list);
       const items = getAllByRole('listitem');
-
       expect(items).toHaveLength(3);
-    });
-    it('renders 7 breadcrumbs', () => {
-      render(<TestComponentSmallScreen />);
 
-      const breadcrumbItems = screen.getAllByRole('listitem');
-      expect(breadcrumbItems).toHaveLength(7);
-      expect(breadcrumbItems[0].textContent).toBe(page1);
-      expect(breadcrumbItems[1].textContent).toBe(page2);
-      expect(breadcrumbItems[2].textContent).toBe(page3);
-      expect(breadcrumbItems[3].textContent).toBe(page4);
-      // Teller elementer fra begge listene
-      expect(breadcrumbItems[4].textContent).toBe(page1);
-      expect(breadcrumbItems[5].textContent).toBe(page2 + page3);
-      expect(breadcrumbItems[6].textContent).toBe(page4);
+      expect(items[0]).toHaveTextContent(page1);
+      expect(items[1]).toHaveTextContent(page2 + page3);
+      expect(items[2]).toHaveTextContent(page4);
     });
+
+    it('renders 1 link and 1 button', () => {
+      render(<BreadcrumbsSmallScreenLinks />);
+
+      const list = screen.getByRole('list');
+
+      const { getAllByRole } = within(list);
+
+      const links = getAllByRole('link');
+      expect(links).toHaveLength(1);
+      const buttons = getAllByRole('button');
+      expect(buttons).toHaveLength(1);
+    });
+
     it('has 2 truncated children with text and href', async () => {
-      const h1 = '#1';
-      const h2 = '#2';
-
-      render(
-        <Breadcrumbs smallScreenBreakpoint="xl">
-          <Breadcrumb href="#">Side 1</Breadcrumb>
-          <Breadcrumb href={h1}>{page2}</Breadcrumb>
-          <Breadcrumb href={h2}>{page3}</Breadcrumb>
-          <Breadcrumb>Side 4</Breadcrumb>
-        </Breadcrumbs>,
-      );
+      render(<BreadcrumbsSmallScreenLinks />);
       const button = screen.getByRole('button');
 
       await userEvent.click(button!);
       const menuitems = screen.getAllByRole('menuitem');
       expect(menuitems).toHaveLength(2);
-      expect(menuitems[0].textContent).toBe(page2);
-      expect(menuitems[0]).toHaveAttribute('href', h1);
-      expect(menuitems[1].textContent).toBe(page3);
-      expect(menuitems[1]).toHaveAttribute('href', h2);
+      expect(menuitems[0]).toHaveTextContent(page2);
+      expect(menuitems[0]).toHaveAttribute('href', href2);
+      expect(menuitems[1]).toHaveTextContent(page3);
+      expect(menuitems[1]).toHaveAttribute('href', href3);
     });
   });
 });

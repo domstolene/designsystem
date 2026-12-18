@@ -27,21 +27,21 @@ describe('<DetailList>', () => {
         </DetailListRow>
       </DetailList>,
     );
-    const descs = screen.getByRole('definition');
-    expect(descs).toBeInTheDocument();
+    const desc = screen.getByRole('definition');
+    expect(desc).toBeInTheDocument();
   });
   it('renders small screen list', () => {
     const descText = 'desc';
     render(
-      <DetailList smallScreenBreakpoint="sm">
+      <DetailList smallScreenBreakpoint="xl">
         <DetailListRow>
           <DetailListTerm />
           <DetailListDesc>{descText}</DetailListDesc>
         </DetailListRow>
       </DetailList>,
     );
-    const descs = screen.getAllByRole('definition');
-    expect(descs).toHaveLength(2);
-    expect(screen.getAllByText(descText)).toHaveLength(2);
+
+    const desc = screen.getByRole('definition');
+    expect(desc).toBeInTheDocument();
   });
 });

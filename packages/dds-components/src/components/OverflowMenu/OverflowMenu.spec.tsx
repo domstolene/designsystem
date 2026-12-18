@@ -28,11 +28,12 @@ interface props {
   item?: OverflowMenuButtonProps;
   span?: OverflowMenuSpanProps;
   toggle?: OverflowMenuToggleProps;
+  isInitiallyOpen?: boolean;
 }
 
-function TestComponent({ link, item, span, toggle }: props) {
+function TestComponent({ link, item, span, toggle, isInitiallyOpen }: props) {
   return (
-    <OverflowMenuGroup>
+    <OverflowMenuGroup isInitiallyOpen={isInitiallyOpen}>
       <Button />
       <OverflowMenu>
         <OverflowMenuList>
@@ -356,8 +357,10 @@ describe('<OverflowMenu>', () => {
     });
   });
   describe('<OverflowMenuToggle>', () => {
-    it('renders toggle as menuitem', () => {
-      portalRender(<TestComponent toggle={{ children: text }} />);
+    it('renders toggle as menuitemcheckbox', () => {
+      portalRender(
+        <TestComponent toggle={{ children: text }} isInitiallyOpen={true} />,
+      );
       const toggle = screen.getByRole('menuitemcheckbox', {
         name: text,
         hidden: true,
@@ -366,7 +369,9 @@ describe('<OverflowMenu>', () => {
     });
     it('changes toggle state on click', async () => {
       const user = userEvent.setup();
-      portalRender(<TestComponent toggle={{ children: text }} />);
+      portalRender(
+        <TestComponent toggle={{ children: text }} isInitiallyOpen={true} />,
+      );
       const toggle = screen.getByRole('menuitemcheckbox', {
         name: text,
         hidden: true,

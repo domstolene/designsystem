@@ -13,8 +13,9 @@ describe('<Accordion>', () => {
       </Accordion>,
     );
 
-    const button = screen.queryByRole('button');
+    const button = screen.getByRole('button');
     expect(button).toBeInTheDocument();
+    expect(screen.getByRole('region', { hidden: true })).toBeInTheDocument();
   });
 
   it('renders button text', () => {
@@ -30,7 +31,7 @@ describe('<Accordion>', () => {
     expect(button).toBeInTheDocument();
   });
 
-  it('renders text in body', () => {
+  it('renders not visible text in body', () => {
     const text = 'text';
     render(
       <Accordion>
@@ -41,6 +42,7 @@ describe('<Accordion>', () => {
 
     const body = screen.getByText(text);
     expect(body).toBeInTheDocument();
+    expect(body).not.toBeVisible();
   });
 
   it('toggles expanded onClick', async () => {
@@ -54,31 +56,13 @@ describe('<Accordion>', () => {
 
     const button = screen.getByRole('button');
     expect(button).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByRole('region')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { hidden: true })).toBeInTheDocument();
 
     await userEvent.click(button);
     expect(button).toHaveAttribute('aria-expanded', 'true');
     await waitFor(() => {
-      const body = screen.getByRole('region');
-      expect(body).toHaveAttribute('aria-hidden', 'false');
-    });
-  });
-
-  it('has role on body', async () => {
-    const text = 'text';
-    render(
-      <Accordion>
-        <AccordionHeader></AccordionHeader>
-        <AccordionBody>{text}</AccordionBody>
-      </Accordion>,
-    );
-
-    const button = screen.getByRole('button');
-    await userEvent.click(button);
-
-    await waitFor(() => {
-      const body = screen.getByRole('region');
-      expect(body).toBeInTheDocument();
+      expect(screen.getByRole('region')).toBeInTheDocument();
+      expect(screen.getByText(text)).toBeVisible();
     });
   });
 
@@ -91,14 +75,11 @@ describe('<Accordion>', () => {
         <AccordionBody></AccordionBody>
       </Accordion>,
     );
-
     const button = screen.getByRole('button');
-    await userEvent.click(button);
-    await waitFor(() => {
-      const body = screen.getByRole('region');
-      expect(body).toHaveAttribute('aria-labelledby', `${id}-header`);
-    });
     expect(button).toHaveAttribute('aria-controls', `${id}-body`);
+
+    const body = screen.getByRole('region', { hidden: true });
+    expect(body).toHaveAttribute('aria-labelledby', `${id}-header`);
   });
 
   it('has ids on children', async () => {
@@ -112,11 +93,8 @@ describe('<Accordion>', () => {
     );
 
     const button = screen.getByRole('button');
-    await userEvent.click(button);
-    await waitFor(() => {
-      const body = screen.getByRole('region');
-      expect(body).toHaveAttribute('id', `${id}-body`);
-    });
     expect(button).toHaveAttribute('id', `${id}-header`);
+    const body = screen.getByRole('region', { hidden: true });
+    expect(body).toHaveAttribute('id', `${id}-body`);
   });
 });
