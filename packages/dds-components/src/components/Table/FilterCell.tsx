@@ -67,7 +67,9 @@ export const FilterCell = ({
               : undefined
           }
         ></Button>
-        <Popover {...popoverProps}>{popoverChildren}</Popover>
+        <Popover {...popoverProps} aria-label={t(texts.filterMenu)}>
+          {popoverChildren}
+        </Popover>
       </PopoverGroup>
       {SortIcon && <Icon icon={SortIcon} iconSize="inherit" />}
     </Cell>
@@ -82,13 +84,13 @@ const texts = createTexts({
     no: 'Åpne filtreringsmeny',
     nn: 'Opne filtreringsmeny',
     en: 'Open filter menu',
-    se: '-',
+    se: 'Rába sillenfálu',
   },
   filterMenu: {
     nb: 'Filtreringsmeny',
     no: 'Filtreringsmeny',
     nn: 'Filtreringsmeny',
     en: 'Filter menu',
-    se: '-',
+    se: 'Sillenfállu',
   },
 });
