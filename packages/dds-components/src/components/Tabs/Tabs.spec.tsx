@@ -101,12 +101,11 @@ describe('<Tabs>', () => {
       </Tabs>,
     );
 
-    const panel1 = screen.getByRole('tabpanel');
-    const panel2 = screen.getByRole('tabpanel', { hidden: true });
+    const [panel1, panel2] = screen.getAllByRole('tabpanel', { hidden: true });
 
-    expect(panel1).toBeInTheDocument();
+    expect(panel1).toBeVisible();
     expect(panel1).toHaveTextContent(panelText1);
-    expect(panel2).toBeInTheDocument();
+    expect(panel2).not.toBeVisible();
     expect(panel2).toHaveTextContent(panelText2);
   });
 
@@ -129,11 +128,11 @@ describe('<Tabs>', () => {
     const [, tab2] = screen.getAllByRole('tab');
     await userEvent.click(tab2);
 
-    const panel1 = screen.getByRole('tabpanel', { hidden: true });
-    const panel2 = screen.getByRole('tabpanel');
-    expect(panel1).toBeInTheDocument();
+    const [panel1, panel2] = screen.getAllByRole('tabpanel', { hidden: true });
+
+    expect(panel1).not.toBeVisible();
     expect(panel1).toHaveTextContent(panelText1);
-    expect(panel2).toBeInTheDocument();
+    expect(panel2).toBeVisible();
     expect(panel2).toHaveTextContent(panelText2);
   });
 

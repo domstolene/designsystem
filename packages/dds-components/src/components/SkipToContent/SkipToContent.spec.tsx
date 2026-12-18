@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
 import { SkipToContent } from '.';
-import userEvent from '@testing-library/user-event';
 
 describe('<SkipToContent>', () => {
   it('renders a link', () => {

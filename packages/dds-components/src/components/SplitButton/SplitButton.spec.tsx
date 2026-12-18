@@ -35,7 +35,7 @@ describe('<SplitButton>', () => {
     portalRender(
       <SplitButton primaryAction={primary} secondaryActions={item} />,
     );
-    expect(screen.queryByRole('menu', { hidden: true })).toBeInTheDocument();
+    expect(screen.getByRole('menu', { hidden: true })).not.toBeVisible();
   });
 
   it('shows OverflowMenu on menu button click', async () => {

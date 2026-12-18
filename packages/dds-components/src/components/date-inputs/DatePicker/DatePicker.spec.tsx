@@ -1,11 +1,11 @@
 import { CalendarDate } from '@internationalized/date';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { within } from 'storybook/test';
 import { describe, expect, it, vi } from 'vitest';
 
 import { portalRender } from '../../../test.utils';
 import { DatePicker } from './DatePicker';
-import { within } from 'storybook/test';
 
 describe('<DatePicker>', () => {
   it('throws if used outside DdsProvider', () => {
@@ -292,7 +292,7 @@ describe('<DatePicker>', () => {
   });
 
   describe('clear button', () => {
-    it('renders if no value', () => {
+    it('does not render if no value', () => {
       portalRender(<DatePicker label="Label" clearable />);
 
       const clearButton = screen.queryByRole('button', { name: /Tøm dato/i });
