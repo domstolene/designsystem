@@ -79,19 +79,18 @@ export function ThemeProvider({
 /**
  * Hook for å hente gjeldende tema og temanavn. Brukes inni ThemeProvider.
  *
- * @returns tema med JS-konstanter og navnet på temaet.
+ * @returns tema med JS-konstanter, navnet på temaet og modus.
  */
 
 export function useTheme() {
   const themeName = useContext(ThemeContext)?.theme;
 
   if (!themeName) {
-    throw new Error(
-      'useTheme must be used inside a ThemeProvider or DdsProvider',
-    );
+    throw new Error('useTheme must be used within a DdsProvider');
   }
 
   const theme = ddsTokens[themeName];
+  const themeMode = themeName.split('-')[1] as DdsThemeMode;
 
-  return { theme, themeName };
+  return { theme, themeName, themeMode };
 }
