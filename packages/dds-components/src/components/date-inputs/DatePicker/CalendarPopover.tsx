@@ -191,6 +191,7 @@ export const CalendarPopoverContent = ({
             <Backdrop zIndex="modal" isMounted={isMounted}>
               <Paper
                 ref={modalRef}
+                role="dialog"
                 className={cn(styles.popover, className)}
                 {...paperStyleProps}
               >
@@ -213,6 +214,7 @@ export const CalendarPopoverContent = ({
         )}
       <Paper
         ref={combinedRef}
+        role="dialog"
         hideBelow={hasBreakpoint ? smallScreenBreakpoint : undefined}
         className={cn(styles.popover, className)}
         style={floatingStyles.floating}

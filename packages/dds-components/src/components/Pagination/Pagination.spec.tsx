@@ -51,25 +51,25 @@ describe('<Pagination>', () => {
     );
     expect(screen.getAllByRole('listitem')).toHaveLength(itemsAmount + 1); // itemsAmount +  < button
   });
-  describe('pagination with small screen variant', () => {
+  describe('with small screen variant', () => {
     it('has aria label', () => {
-      render(<Pagination itemsAmount={10} smallScreenBreakpoint="sm" />);
+      render(<Pagination itemsAmount={10} smallScreenBreakpoint="xl" />);
       const pagination = screen.getByRole('navigation');
       expect(pagination).toHaveAccessibleName('Paginering');
     });
-    it('renders correct number of pages', () => {
+    it('renders correct number of buttons', () => {
       const itemsAmount = 6;
       render(
         <Pagination
           itemsAmount={itemsAmount}
           defaultItemsPerPage={1}
           defaultActivePage={2}
-          smallScreenBreakpoint="sm"
+          smallScreenBreakpoint="xl"
         />,
       );
 
-      // itemsAmount + < > buttons for large screen, active item + |< >| < > buttons for small screen
-      expect(screen.getAllByRole('listitem')).toHaveLength(itemsAmount + 7);
+      // active item + |< >| < > buttons
+      expect(screen.getAllByRole('listitem')).toHaveLength(5);
     });
     it('does not render previous page-button while on first page', () => {
       const itemsAmount = 6;
@@ -77,11 +77,11 @@ describe('<Pagination>', () => {
         <Pagination
           itemsAmount={itemsAmount}
           defaultItemsPerPage={1}
-          smallScreenBreakpoint="sm"
+          smallScreenBreakpoint="xl"
         />,
       );
-      // itemsAmount +  > button for large screen, active item + >| > buttons for small screen
-      expect(screen.getAllByRole('listitem')).toHaveLength(itemsAmount + 4);
+      // active item + >| > buttons
+      expect(screen.getAllByRole('listitem')).toHaveLength(3);
     });
     it('does not render next page-button while on last page', () => {
       const itemsAmount = 6;
@@ -90,11 +90,11 @@ describe('<Pagination>', () => {
           itemsAmount={itemsAmount}
           defaultItemsPerPage={1}
           defaultActivePage={6}
-          smallScreenBreakpoint="sm"
+          smallScreenBreakpoint="xl"
         />,
       );
-      // itemsAmount +  < button for large screen, active item + |< < buttons for small screen
-      expect(screen.getAllByRole('listitem')).toHaveLength(itemsAmount + 4);
+      // active item + |< < buttons
+      expect(screen.getAllByRole('listitem')).toHaveLength(3);
     });
   });
   it('is a controlled component when activePage prop is provided', async () => {
@@ -238,7 +238,7 @@ describe('<Pagination>', () => {
         itemsAmount={100}
         defaultItemsPerPage={10}
         defaultActivePage={5}
-        smallScreenBreakpoint="sm"
+        smallScreenBreakpoint="xl"
         onChange={onChange}
       />,
     );

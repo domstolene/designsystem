@@ -27,7 +27,9 @@ export function CalendarGrid({ state, ...props }: CalendarGridProps) {
   const { locale } = useLocale();
   const {
     gridProps: { onKeyDown, ...gridProps },
-    headerProps,
+    // Vi skjuler ikke headeren med aria-hidden, så vi destrukturerer attributtet og bruker det ikke.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    headerProps: { 'aria-hidden': ariaHidden, ...headerProps },
   } = useCalendarGrid(props, state);
 
   // Get the number of weeks in the month so we can render the proper number of rows.

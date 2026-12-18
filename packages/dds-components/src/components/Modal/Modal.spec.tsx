@@ -37,6 +37,13 @@ describe('<Modal>', () => {
       'Modal must be used within a DdsProvider',
     );
   });
+
+  it('does not render by default', () => {
+    portalRender(<Modal />);
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('has header', () => {
     const header = 'title';
     portalRender(<Modal isOpen={true} header={header} />);

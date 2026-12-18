@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -9,31 +9,29 @@ import { Tooltip } from '.';
 const text = 'text';
 
 describe('<Tooltip>', () => {
-  describe('persistent', async () => {
-    it('does not make tooltip accessible initially ', async () => {
+  describe('persistent', () => {
+    it('does not make tooltip accessible initially ', () => {
       render(
         <Tooltip text={text}>
           <Button />
         </Tooltip>,
       );
 
-      await waitFor(() => {
-        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
-      });
+      expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
     });
 
-    it('renders tooltip text', async () => {
+    it('renders not visible tooltip text', () => {
       render(
         <Tooltip text={text}>
           <Button />
         </Tooltip>,
       );
-      const textElement = screen.getByText(text);
-      await waitFor(() => {
-        expect(textElement).toBeInTheDocument();
-      });
+
+      expect(screen.getByText(text)).toBeInTheDocument();
+      expect(screen.getByText(text)).not.toBeVisible();
     });
-    it('makes tooltip accessible on hover', async () => {
+
+    it('shows tooltip on trigger hover', async () => {
       const user = userEvent.setup();
       render(
         <Tooltip text={text}>
@@ -45,20 +43,24 @@ describe('<Tooltip>', () => {
 
       await waitFor(() => {
         expect(screen.getByRole('tooltip')).toBeInTheDocument();
+        expect(screen.getByText(text)).toBeVisible();
       });
     });
 
-    it('makes tooltip accessible on focus', async () => {
+    it('hides tooltip on trigger unhover', async () => {
+      const user = userEvent.setup();
       render(
         <Tooltip text={text}>
           <Button />
         </Tooltip>,
       );
       const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement);
+      await user.hover(anchorElement);
+      await user.unhover(anchorElement);
 
       await waitFor(() => {
-        expect(screen.getByRole('tooltip')).toBeInTheDocument();
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+        expect(screen.getByText(text)).not.toBeVisible();
       });
     });
 
@@ -73,7 +75,8 @@ describe('<Tooltip>', () => {
       expect(anchorElement).toHaveAccessibleDescription(text);
     });
 
-    it('gives tooltip aria-hidden=false on focus', async () => {
+    it('shows tooltip on trigger focus', async () => {
+      const user = userEvent.setup();
       render(
         <Tooltip text={text}>
           <Button />
@@ -83,47 +86,17 @@ describe('<Tooltip>', () => {
       expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
 
       const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement);
+      await user.tab();
+
+      expect(anchorElement).toHaveFocus();
 
       await waitFor(() => {
-        expect(screen.getByText(text)).toHaveAttribute('aria-hidden', 'false');
         expect(screen.getByRole('tooltip')).toBeInTheDocument();
+        expect(screen.getByText(text)).toBeVisible();
       });
     });
 
-    it('gives tooltip aria-hidden=true on blur', async () => {
-      render(
-        <Tooltip text={text}>
-          <Button />
-        </Tooltip>,
-      );
-
-      const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement);
-
-      await waitFor(() => {
-        expect(screen.getByText(text)).toHaveAttribute('aria-hidden', 'false');
-      });
-      fireEvent.blur(anchorElement);
-      await waitFor(() => {
-        expect(screen.getByText(text)).toHaveAttribute('aria-hidden', 'true');
-      });
-    });
-
-    it('gives tooltip aria-hidden=false on mouse over', async () => {
-      render(
-        <Tooltip text={text}>
-          <Button />
-        </Tooltip>,
-      );
-
-      await userEvent.hover(screen.getByRole('button'));
-      await waitFor(() =>
-        expect(screen.getByText(text)).toHaveAttribute('aria-hidden', 'false'),
-      );
-    });
-
-    it('gives tooltip aria-hidden=true on mouse leave', async () => {
+    it('hides tooltip on trigger blur', async () => {
       const user = userEvent.setup();
       render(
         <Tooltip text={text}>
@@ -131,37 +104,43 @@ describe('<Tooltip>', () => {
         </Tooltip>,
       );
 
-      await user.hover(screen.getByRole('button'));
-      await user.unhover(screen.getByRole('button'));
-      await waitFor(() =>
-        expect(screen.getByText(text)).toHaveAttribute('aria-hidden', 'true'),
-      );
+      const anchorElement = screen.getByRole('button');
+      await user.tab();
+      await user.tab();
+      expect(anchorElement).not.toHaveFocus();
+
+      await waitFor(() => {
+        expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+        expect(screen.getByText(text)).not.toBeVisible();
+      });
     });
 
     it('calls button onFocus event', async () => {
+      const user = userEvent.setup();
       const event = vi.fn();
       render(
         <Tooltip text={text}>
           <Button onFocus={event} />
         </Tooltip>,
       );
-      const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement!);
+
+      await user.tab();
       await waitFor(() => {
         expect(event).toHaveBeenCalled();
       });
     });
 
     it('calls button onBlur event', async () => {
+      const user = userEvent.setup();
       const event = vi.fn();
       render(
         <Tooltip text={text}>
           <Button onBlur={event} />
         </Tooltip>,
       );
-      const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement!);
-      fireEvent.blur(anchorElement!);
+
+      await user.tab();
+      await user.tab();
       await waitFor(() => {
         expect(event).toHaveBeenCalled();
       });
@@ -177,7 +156,6 @@ describe('<Tooltip>', () => {
       );
 
       const containerElement = screen.getByTestId(testId);
-
       await userEvent.hover(containerElement);
 
       expect(event).toHaveBeenCalled();
@@ -230,6 +208,7 @@ describe('<Tooltip>', () => {
       );
       await waitFor(() => {
         expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+        expect(screen.queryByText(text)).not.toBeInTheDocument();
       });
     });
 
@@ -249,16 +228,19 @@ describe('<Tooltip>', () => {
     });
 
     it('renders tooltip on focus', async () => {
+      const user = userEvent.setup();
       render(
         <Tooltip keepMounted={false} text={text}>
           <Button />
         </Tooltip>,
       );
       const button = screen.getByRole('button');
-      fireEvent.focus(button);
+      await user.tab();
+      expect(button).toHaveFocus();
 
       await waitFor(() => {
         expect(screen.getByRole('tooltip')).toBeInTheDocument();
+        expect(screen.queryByText(text)).toBeInTheDocument();
       });
     });
 
@@ -277,9 +259,8 @@ describe('<Tooltip>', () => {
     });
 
     it('anchor element does not have accessible description when tooltip not mounted', async () => {
-      const id = 'id';
       render(
-        <Tooltip keepMounted={false} text={text} tooltipId={id}>
+        <Tooltip keepMounted={false} text={text}>
           <Button />
         </Tooltip>,
       );
@@ -304,29 +285,30 @@ describe('<Tooltip>', () => {
 
     it('calls button onFocus event', async () => {
       const event = vi.fn();
-
+      const user = userEvent.setup();
       render(
         <Tooltip keepMounted={false} text={text}>
           <Button onFocus={event} />
         </Tooltip>,
       );
-      const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement!);
+
+      await user.tab();
       await waitFor(() => {
         expect(event).toHaveBeenCalled();
       });
     });
 
     it('calls button onBlur event', async () => {
+      const user = userEvent.setup();
       const event = vi.fn();
       render(
         <Tooltip keepMounted={false} text={text}>
           <Button onBlur={event} />
         </Tooltip>,
       );
-      const anchorElement = screen.getByRole('button');
-      fireEvent.focus(anchorElement!);
-      fireEvent.blur(anchorElement!);
+
+      await user.tab();
+      await user.tab();
       await waitFor(() => {
         expect(event).toHaveBeenCalled();
       });
@@ -373,23 +355,6 @@ describe('<Tooltip>', () => {
       await userEvent.unhover(containerElement);
 
       expect(event).toHaveBeenCalled();
-    });
-
-    it('does not use aria-hidden', async () => {
-      const user = userEvent.setup();
-      render(
-        <Tooltip keepMounted={false} text={text}>
-          <Button />
-        </Tooltip>,
-      );
-      const button = screen.getByRole('button');
-      await user.hover(button);
-
-      await waitFor(() => {
-        const tooltip = screen.getByRole('tooltip');
-        expect(tooltip).toBeInTheDocument();
-        expect(tooltip).not.toHaveAttribute('aria-hidden');
-      });
     });
 
     it('closes on Esc', async () => {

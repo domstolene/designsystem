@@ -49,7 +49,7 @@ describe('<CookieBanner>', () => {
     expect(screen.getByRole('checkbox')).toBeInTheDocument();
   });
   it('renders expand button', () => {
-    render(<CookieBanner collapsedBreakpoint="sm" />);
+    render(<CookieBanner collapsedBreakpoint="xl" />);
     const button = screen.getByRole('button', {
       name: 'Utvid samtykke for bruk av informasjonskapsler',
     });
@@ -57,11 +57,35 @@ describe('<CookieBanner>', () => {
     expect(button).toHaveAttribute('aria-expanded', 'false');
   });
   it('removes expand button after click', async () => {
-    render(<CookieBanner collapsedBreakpoint="sm" />);
+    render(<CookieBanner collapsedBreakpoint="xl" />);
     const button = screen.getByRole('button', {
       name: 'Utvid samtykke for bruk av informasjonskapsler',
     });
     await userEvent.click(button);
     expect(button).not.toBeInTheDocument();
+  });
+
+  it('expands banner and shows content', async () => {
+    const checkboxHeader = 'checkboxHeader';
+    const checkbox = 'checkbox';
+    render(
+      <CookieBanner
+        collapsedBreakpoint="xl"
+        checkboxes={[{ headerText: checkbox, description: checkboxHeader }]}
+      />,
+    );
+    const button = screen.getByRole('button', {
+      name: 'Utvid samtykke for bruk av informasjonskapsler',
+    });
+
+    expect(screen.getByText(checkbox)).not.toBeVisible();
+    expect(screen.getByText(checkboxHeader)).not.toBeVisible();
+    expect(screen.getByRole('checkbox', { hidden: true })).not.toBeVisible();
+
+    await userEvent.click(button);
+
+    expect(screen.getByText(checkbox)).toBeVisible();
+    expect(screen.getByText(checkboxHeader)).toBeVisible();
+    expect(screen.getByRole('checkbox')).toBeVisible();
   });
 });
