@@ -11,6 +11,7 @@ import { VStack } from '../layout';
 import { StoryVStack } from '../layout/Stack/storybook-utils';
 
 import {
+  DETAIL_LIST_DENSITIES,
   DETAIL_LIST_SIZES,
   DetailList,
   DetailListDesc,
@@ -89,11 +90,26 @@ export const Preview = meta.story({
 
 export const Sizes = meta.story({
   render: args => (
-    <StoryVStack>
+    <StoryVStack gap="x1.5">
       {DETAIL_LIST_SIZES.map(size => (
-        <VStack width="100%">
+        <VStack width="100%" gap="x0.25">
           <StoryLabel>{labelText(size)}</StoryLabel>
           <DetailList {...args} key={size} size={size}>
+            {children}
+          </DetailList>
+        </VStack>
+      ))}
+    </StoryVStack>
+  ),
+});
+
+export const Densities = meta.story({
+  render: args => (
+    <StoryVStack gap="x1.5">
+      {DETAIL_LIST_DENSITIES.map(density => (
+        <VStack key={density} width="100%" gap="x0.25">
+          <StoryLabel>{labelText(density)}</StoryLabel>
+          <DetailList {...args} density={density}>
             {children}
           </DetailList>
         </VStack>
