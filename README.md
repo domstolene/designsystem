@@ -9,7 +9,7 @@ I koden brukes prefikset `dds` for å spesifisere assosiasjon med designsystemet
 ## 📚 Pakker i monorepo
 
 - 🪑 [dds-components](packages/dds-components/README.md)
-- 🎨 [dds-design-tokens](packages/dds-tokens/README.md)
+- 🎨 [dds-design-tokens](packages/dds-design-tokens/README.md)
 - 📕 [dds-formatting](packages/dds-formatting/README.md)
 - 🔧 [development-utils](packages/development-utils/README.md)
 

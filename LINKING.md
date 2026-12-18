@@ -12,11 +12,6 @@ dev/
 └── <eget_prosjekt>
 ```
 
-## Mappenavn vs npm-navn
-
-Dette vil i hovedsak gjelde `@norges-domstoler/dds-design-tokens`. NPM-navnet er `dds-design-tokens` mens mappenavnet er `dds-tokens`.
-Vær oppmerksom på når mappenavn skal brukes og når NPM-navn skal brukes.
-
 ## 1. Link designsystem-pakken
 
 Gå til roten i eget prosjekt:

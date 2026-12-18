@@ -70,7 +70,7 @@ const srcDir = path.join(process.cwd(), 'src');
 const tokensCssDir = path.join(
   process.cwd(),
   '..',
-  'dds-tokens',
+  'dds-design-tokens',
   'generated-tokens',
   'css',
 );

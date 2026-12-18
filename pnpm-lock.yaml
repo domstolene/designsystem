@@ -206,7 +206,7 @@ importers:
         version: link:packages/dds-components
       '@norges-domstoler/dds-design-tokens':
         specifier: workspace:*
-        version: link:packages/dds-tokens
+        version: link:packages/dds-design-tokens
       '@norges-domstoler/storybook-components':
         specifier: workspace:*
         version: link:packages/storybook-components
@@ -369,7 +369,7 @@ importers:
         version: 3.12.4
       '@norges-domstoler/dds-design-tokens':
         specifier: workspace:*
-        version: link:../dds-tokens
+        version: link:../dds-design-tokens
       '@norges-domstoler/storybook-components':
         specifier: workspace:*
         version: link:../storybook-components
@@ -407,9 +407,7 @@ importers:
         specifier: ^0.9.1
         version: 0.9.1
 
-  packages/dds-formatting: {}
-
-  packages/dds-tokens:
+  packages/dds-design-tokens:
     devDependencies:
       '@tokens-studio/sd-transforms':
         specifier: ^2.0.3
@@ -420,6 +418,8 @@ importers:
       style-dictionary:
         specifier: ^5.8.0
         version: 5.8.0
+
+  packages/dds-formatting: {}
 
   packages/development-utils:
     devDependencies:
