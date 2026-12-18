@@ -57,7 +57,7 @@
     "@norges-domstoler/storybook-components": "workspace:*",
     "@react-types/datepicker": "^3.14.0",
     "@react-types/shared": "^3.37.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "csstype": "3.2.4",
