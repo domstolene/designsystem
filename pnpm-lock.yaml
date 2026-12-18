@@ -184,7 +184,7 @@ settings:
 overrides:
   react: 19.3.1
   react-dom: 19.3.1
-  typed-css-modules>glob: 15.0.2
+  typed-css-modules>glob: 15.0.3
   glob@>=13.0.0 <14.0.4: ^15.0.0
   minimatch@>=10.0.0 <11.0.7: ^11.0.7
 
@@ -3008,6 +3008,10 @@ packages:
 
   glob@15.0.2:
     resolution: {integrity: sha512-/1BMdVXr0J+N1dQKcx8Nj7gHaJxXNAGwlqzrXigELQiILxcVpA40s7UhFB42DBafzHnqOZTPJ955/Gf308xKjA==}
+    engines: {node: 20 || >=22}
+
+  glob@15.0.3:
+    resolution: {integrity: sha512-jS0UFLp3y/7+mmgtCmiEx/MVMXZFkDZrXXBOKwRD12dDrFCH6LAu0m1Px+irJN2ZMkS6GDpl+SWNNbujFicajg==}
     engines: {node: 20 || >=22}
 
   globalthis@1.0.4:
@@ -7084,6 +7088,11 @@ snapshots:
       minimatch: 11.0.12
       path-scurry: 4.1.2
 
+  glob@15.0.3:
+    dependencies:
+      minimatch: 11.0.12
+      path-scurry: 4.1.2
+
   globalthis@1.0.4:
     dependencies:
       define-properties: 1.2.1
@@ -8482,7 +8491,7 @@ snapshots:
       camelcase: 6.3.0
       chalk: 4.1.2
       chokidar: 3.6.0
-      glob: 15.0.2
+      glob: 15.0.3
       icss-replace-symbols: 1.1.0
       is-there: 4.5.2
       mkdirp: 3.0.1
