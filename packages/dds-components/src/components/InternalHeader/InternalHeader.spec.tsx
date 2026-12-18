@@ -41,6 +41,14 @@ describe('<InternalHeader>', () => {
     expect(navigationLink).toHaveAttribute('href', href);
   });
 
+  it('has a link that is marked as current page', () => {
+    portalRender(
+      <InternalHeader navItems={[link]} currentPageHref={link.href} />,
+    );
+    const navigationLink = screen.getByRole('link');
+    expect(navigationLink).toHaveAttribute('aria-current', 'page');
+  });
+
   it('has a link in navigation with target attribute', () => {
     const target = '_blank';
     const element = {
@@ -72,6 +80,22 @@ describe('<InternalHeader>', () => {
       name: children,
     });
     expect(navigationLink).toHaveAttribute('href', href);
+  });
+
+  it('has a nav link in context menu marked as current page', async () => {
+    portalRender(
+      <InternalHeader
+        navItems={[link]}
+        smallScreenBreakpoint="xl"
+        currentPageHref={link.href}
+      />,
+    );
+    const burgerButton = screen.getByRole('button');
+    await userEvent.click(burgerButton);
+    const navigationLink = screen.getByRole('menuitem', {
+      name: children,
+    });
+    expect(navigationLink).toHaveAttribute('aria-current', 'page');
   });
 
   it('has a static username in context menu', () => {
