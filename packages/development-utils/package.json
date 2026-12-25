@@ -51,9 +51,9 @@
   "devDependencies": {
     "@norges-domstoler/storybook-components": "workspace:*",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "csstype": "3.2.4",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "react": "19.3.1",
     "typed-css-modules": "^0.9.1"
   },
