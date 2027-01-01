@@ -48,9 +48,9 @@
     "generate:tokens": "node build.js"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@tokens-studio/sd-transforms": "^2.0.3",
-    "style-dictionary": "^5.8.0"
+    "style-dictionary": "^5.8.1"
   },
   "publishConfig": {
     "provenance": true
